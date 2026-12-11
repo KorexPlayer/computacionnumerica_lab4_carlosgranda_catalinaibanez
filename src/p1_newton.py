@@ -97,3 +97,30 @@ for i in range(len(orden_3) - 1):
 print("Orden 4:")
 for valor in orden_4:
     print(f"  {valor:.4f}")
+
+# newton regresiva
+t_buscada = 48
+
+# el ultimo valor de cada orden
+numerito_b0 = nodos_P[4]
+numerito_b1 = orden_1[3]
+numerito_b2 = orden_2[2]
+numerito_b3 = orden_3[1]
+numerito_b4 = orden_4[0]
+
+# Cada término multiplica por un paréntesis más
+termino_b0 = numerito_b0
+termino_b1 = numerito_b1 * (t_buscada - nodos_t[4])
+termino_b2 = numerito_b2 * (t_buscada - nodos_t[4]) * (t_buscada - nodos_t[3])
+termino_b3 = numerito_b3 * (t_buscada - nodos_t[4]) * (t_buscada - nodos_t[3]) * (t_buscada - nodos_t[2])
+termino_b4 = numerito_b4 * (t_buscada - nodos_t[4]) * (t_buscada - nodos_t[3]) * (t_buscada - nodos_t[2]) * (t_buscada - nodos_t[1])
+
+P48_regresiva = termino_b0 + termino_b1 + termino_b2 + termino_b3 + termino_b4
+
+print("P1.2 - Newton regresiva en t = 48:")
+print(f"  término b0: {termino_b0:.4f}")
+print(f"  término b1: {termino_b1:.4f}")
+print(f"  término b2: {termino_b2:.4f}")
+print(f"  término b3: {termino_b3:.4f}")
+print(f"  término b4: {termino_b4:.4f}")
+print(f"  P(48) ≈ {P48_regresiva:.4f} mm")
