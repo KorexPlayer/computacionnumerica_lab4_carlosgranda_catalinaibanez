@@ -44,3 +44,28 @@ for i in range(len(nodos_t) - 1):
 print("Orden 1:")
 for valor in orden_1:
     print(f"  {valor:.4f}")
+
+
+# Diferencias divididas de orden 2
+orden_2 = []
+#aqui tuvimos que usar a orden_1 en vez de los nodos
+for i in range(len(orden_1) - 1):
+    resta_arriba = orden_1[i + 1] - orden_1[i]
+    resta_abajo = nodos_t[i + 2] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_2.append(diferencia)
+
+print("Orden 2:")
+for valor in orden_2:
+    print(f"  {valor:.4f}")
+orden_2 = []
+
+for i in range(len(orden_1) - 1):
+    resta_arriba = orden_1[i + 1] - orden_1[i]
+    resta_abajo = nodos_t[i + 2] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_2.append(diferencia)
+
+print("Orden 2:")
+for valor in orden_2:
+    print(f"  {valor:.4f}")
