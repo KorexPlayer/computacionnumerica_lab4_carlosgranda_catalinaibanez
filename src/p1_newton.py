@@ -11,8 +11,116 @@ with open("data/lluvia_talca.csv") as archivo:
     lector = csv.DictReader(archivo)
     for fila in lector:
         if fila["P_mm"] == "":
-            continue #tenemos uno que falta por ende lo saltamos
+            continue  #tenemos uno que falta por ende lo saltamos
         tiempos_horas.append(float(fila["t_h"]))
         lluvia_acumulada_mm.append(float(fila["P_mm"]))
 
 print("Datos leídos:", len(tiempos_horas))
+
+# Elijo 5 nodos cualquiera
+nodos_elegidos = [39, 42, 45, 51, 54]
+
+nodos_t = []
+nodos_P = []
+
+for i in range(len(tiempos_horas)):
+    if tiempos_horas[i] in nodos_elegidos:
+        nodos_t.append(tiempos_horas[i])
+        nodos_P.append(lluvia_acumulada_mm[i])
+
+print("Nodos t:", nodos_t)
+print("Valores P:", nodos_P)
+
+
+# aqui tenemos las diferencias divididas
+orden_1 = []
+
+for i in range(len(nodos_t) - 1):
+    resta_arriba = nodos_P[i + 1] - nodos_P[i]
+    resta_abajo = nodos_t[i + 1] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_1.append(diferencia)
+
+print("Orden 1:")
+for valor in orden_1:
+    print(f"  {valor:.4f}")
+
+
+# Diferencias divididas de orden 2
+orden_2 = []
+#aqui tuvimos que usar a orden_1 en vez de los nodos
+for i in range(len(orden_1) - 1):
+    resta_arriba = orden_1[i + 1] - orden_1[i]
+    resta_abajo = nodos_t[i + 2] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_2.append(diferencia)
+
+print("Orden 2:")
+for valor in orden_2:
+    print(f"  {valor:.4f}")
+orden_2 = []
+
+for i in range(len(orden_1) - 1):
+    resta_arriba = orden_1[i + 1] - orden_1[i]
+    resta_abajo = nodos_t[i + 2] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_2.append(diferencia)
+
+print("Orden 2:")
+for valor in orden_2:
+    print(f"  {valor:.4f}")
+
+#aqui seguimos el mismo patron pero usando las ordenes en vez de los nodos
+
+# diferencias divididas de orden 3
+orden_3 = []
+
+for i in range(len(orden_2) - 1):
+    resta_arriba = orden_2[i + 1] - orden_2[i]
+    resta_abajo = nodos_t[i + 3] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_3.append(diferencia)
+
+print("Orden 3:")
+for valor in orden_3:
+    print(f"  {valor:.4f}")
+
+# diferencia dividida de orden 4, en esta es una solamente
+orden_4 = []
+
+for i in range(len(orden_3) - 1):
+    resta_arriba = orden_3[i + 1] - orden_3[i]
+    resta_abajo = nodos_t[i + 4] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_4.append(diferencia)
+
+print("Orden 4:")
+for valor in orden_4:
+    print(f"  {valor:.4f}")
+
+# newton regresiva
+t_buscada = 48
+
+# el ultimo valor de cada orden
+numerito_b0 = nodos_P[4]
+numerito_b1 = orden_1[3]
+numerito_b2 = orden_2[2]
+numerito_b3 = orden_3[1]
+numerito_b4 = orden_4[0]
+
+# Cada término multiplica por un paréntesis más
+termino_b0 = numerito_b0
+termino_b1 = numerito_b1 * (t_buscada - nodos_t[4])
+termino_b2 = numerito_b2 * (t_buscada - nodos_t[4]) * (t_buscada - nodos_t[3])
+termino_b3 = numerito_b3 * (t_buscada - nodos_t[4]) * (t_buscada - nodos_t[3]) * (t_buscada - nodos_t[2])
+termino_b4 = numerito_b4 * (t_buscada - nodos_t[4]) * (t_buscada - nodos_t[3]) * (t_buscada - nodos_t[2]) * (t_buscada - nodos_t[1])
+
+P48_regresiva = termino_b0 + termino_b1 + termino_b2 + termino_b3 + termino_b4
+
+print("P1.2 - Newton regresiva en t = 48:")
+print(f"  término b0: {termino_b0:.4f}")
+print(f"  término b1: {termino_b1:.4f}")
+print(f"  término b2: {termino_b2:.4f}")
+print(f"  término b3: {termino_b3:.4f}")
+print(f"  término b4: {termino_b4:.4f}")
+print(f"  P(48) ≈ {P48_regresiva:.4f} mm")
