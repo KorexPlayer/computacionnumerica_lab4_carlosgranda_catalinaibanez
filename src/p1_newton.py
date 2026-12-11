@@ -30,3 +30,17 @@ for i in range(len(tiempos_horas)):
 
 print("Nodos t:", nodos_t)
 print("Valores P:", nodos_P)
+
+
+# aqui tenemos las diferencias divididas
+orden_1 = []
+
+for i in range(len(nodos_t) - 1):
+    resta_arriba = nodos_P[i + 1] - nodos_P[i]
+    resta_abajo = nodos_t[i + 1] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_1.append(diferencia)
+
+print("Orden 1:")
+for valor in orden_1:
+    print(f"  {valor:.4f}")
