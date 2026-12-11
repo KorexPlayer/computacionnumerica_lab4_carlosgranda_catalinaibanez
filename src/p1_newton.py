@@ -69,3 +69,31 @@ for i in range(len(orden_1) - 1):
 print("Orden 2:")
 for valor in orden_2:
     print(f"  {valor:.4f}")
+
+#aqui seguimos el mismo patron pero usando las ordenes en vez de los nodos
+
+# diferencias divididas de orden 3
+orden_3 = []
+
+for i in range(len(orden_2) - 1):
+    resta_arriba = orden_2[i + 1] - orden_2[i]
+    resta_abajo = nodos_t[i + 3] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_3.append(diferencia)
+
+print("Orden 3:")
+for valor in orden_3:
+    print(f"  {valor:.4f}")
+
+# diferencia dividida de orden 4, en esta es una solamente
+orden_4 = []
+
+for i in range(len(orden_3) - 1):
+    resta_arriba = orden_3[i + 1] - orden_3[i]
+    resta_abajo = nodos_t[i + 4] - nodos_t[i]
+    diferencia = resta_arriba / resta_abajo
+    orden_4.append(diferencia)
+
+print("Orden 4:")
+for valor in orden_4:
+    print(f"  {valor:.4f}")
