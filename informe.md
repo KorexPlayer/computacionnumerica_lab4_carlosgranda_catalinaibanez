@@ -13,7 +13,7 @@ Laboratorio 4, Computación Numérica.
 | Repositorio | https://github.com/KorexPlayer/computacionnumerica_lab4_carlosgranda_catalinaibanez |
 
 ## Planteamiento
-Entre el 22 y el 26 de junio de 2023, un sistema frontal que estaba acompañado de un río atmosférico descargó lluvias intensas sobre la zona centro y zona sur de Chile. En el Maule, el río creció tanto que se se tuvo que evacuar a cerca de 1.800 personas en Constitución. En este laboratorio usamos métodos numéricos aprendidos para analizar ese evento con dos registros que son reales:
+Entre el 22 y el 26 de junio de 2023, un sistema frontal que estaba acompañado de un río atmosférico descargó lluvias intensas sobre la zona centro y zona sur de Chile. En el Maule, el río creció tanto que se tuvo que evacuar a cerca de 1.800 personas en Constitución. En este laboratorio usamos los métodos numéricos aprendidos para analizar ese evento con dos registros reales:
 
 - **Tabla 1 — Lluvia acumulada en Talca** $P(t)$ [mm], cada 3 h, desde el 22 de junio a las 00:00 ($t = 0$) hasta el 26 de junio ($t = 96$ h). El sensor no registró el dato de $t = 48$ h. Fuente: reanálisis ERA5 (estimación de modelo, no estación DMC).
 - **Tabla 2 — Caudal medio diario del río Maule** cerca de Constitución $Q(t)$ [m³/s], del 15 de junio al 15 de julio, con $t = 0$ el 22 de junio. Fuente: GloFAS, fechas en GMT.
@@ -209,7 +209,7 @@ El momento en que la lluvia fue mas intensa fue en la hora 78, es decir, t = 78 
 ### 3.2 P′(78) con h = 1 h
 Usando la misma formula anterior pero con h = 1, nos entrega que P'(78) = $\frac{148.7 - 141.5}{2(1)}$ = 3.6000 $\frac{mm}{h}$, lo cual podemos comparar con h = 3, el cual es de 4.5000 $\frac{mm}{h}$.
 
-Sabemos que representa mejor el paso de 1 hora. Esto se debe a varios factores: primero, considerando que en la fórmula centrada interior el error de truncamiento es O(h^2), lo que implica que con 3 horas tendríamos un error teórico de 9. Luego, al pasar a 1 hora, el error teórico se reduce a 1. También, porque estamos hablando de un intervalo que va de 3 en 3 horas, lo que provoca que el promedio de ese tramo varíe debido a la inflación del resultado entre tramos. En cambio, con 1 hora, ocurre alrededor del tiempo, lo que nos brinda algo más preciso.
+Sabemos que el paso de 1 hora representa mejor la intensidad en t = 78 h, por dos razones. Primero, el error de truncamiento de la fórmula centrada es $O(h^2)$: al pasar de h = 3 h a h = 1 h, el error teórico se reduce unas 9 veces ($3^2/1^2 = 9$). Segundo, con h = 3 h la fórmula promedia entre las 75 h y las 81 h, e incluye el chubasco de 75 a 78 h (casi 25.5 mm en 3 horas), lo que infla el resultado; con h = 1 h solo mira entre las 77 h y las 79 h, así que se acerca más a la intensidad en ese instante.
 
 
 ### 3.3 Mayor intensidad en m³/h sobre Talca
@@ -224,8 +224,8 @@ Para hacer la conversion tenemos que la comuna de Talca mide alrededor
 ![Tabla de Q'(t)](results/p3_tasa_caudal.png)
 
 El primer día, t=1, fue el día de mayor incremento, con 2204.3900 (m^3/s)/día, y el cuarto día, t=4, fue el de mayor descenso, con -1398.2450 (m^3/s)/día.
-Los días en los que Q' cambió de signo son los días 2 y 3.
-La forma en que esto puede relacionarse con lo que pasó en el pico de la pregunta 2 es que, como observamos en el gráfico de la misma, el cambio creciente tiene lugar después de la lectura del día 2. En otras palabras, se toma el valor del día y, posteriormente, por la mañana, se alcanza el vértice y cambia de forma decreciente, lo que explica por qué el cambio de signos en nuestro gráfico se produce entre el día 2 y 3.
+El cambio de signo de $Q'$ ocurre entre el día 2 y el día 3.
+Esto se relaciona directamente con el peak de la pregunta 2: que $Q'$ pase de positivo en $t = 2$ (884.2250) a negativo en $t = 3$ (-975.4700) significa que el río dejó de subir y empezó a bajar entre el 24 y el 25 de junio. Eso confirma el peak encontrado en la P2, en $t^* = 2.4419$ días con $P_3$ y $t^* = 2.3828$ días con $P_2$, ambos dentro de ese tramo (24 de junio en la mañana). Además, que $Q'(2)$ sea mucho menor que $Q'(1)$ muestra que el río ya venía frenando su subida justo antes del máximo, como se ve en el gráfico de la P2.
 
 ---
 
@@ -270,7 +270,7 @@ Por ultimo para hacer la comparacion dividiremos $\frac{exceso}{capacidad \space
 
 ![Volumen Acumulado](results/p4_comparacion_colbun.png)
 
-Con esto podemos ver entonces como el exceso de con Colbun es de mas de 1.5 veces la capacidad total de Colbún
+Con esto podemos ver que el exceso de agua por el temporal es más de 1.5 veces la capacidad total del embalse Colbún.
 
 ---
 
@@ -283,7 +283,7 @@ Este nos entrega que el volumen total en $m^3$ es de 36145600.0000 $m^3$, si qui
 ![Volumen total y piscinas olimpicas](results/p5_lluvia_acumulada.png)
 
 ### 5.2 Lluvia del 23 y 24 de junio
-Ya habíamos calculado antes P(48) en la pregunta 1, y ahora lo utilizaremos junto con un dato real que se nos proporcionó (P(48) = 82.4 mm) para calcular un valor relacionado con la precipitación de los días 23 y 24 de junio. Para ello, emplearemos el valor estimado de P(48). Para determinar la cantidad de lluvia de cada uno de esos días, tomamos la diferencia entre las 00:00 del día 23 y las 00:00 del día 24, lo cual nos da la lluvia estimada del 23. Luego, desde las 00:00 del 24 hasta las 00:00 del 25, obtenemos la lluvia estimada del 24,haremos esto con el estimado y con el real, y luego restamos la cantidad del dia real con el estimado tal que queda de la siguiente manera:
+Ya habíamos calculado antes P(48) en la pregunta 1, y ahora lo utilizaremos junto con un dato real que se nos proporcionó (P(48) = 82.4 mm) para calcular un valor relacionado con la precipitación de los días 23 y 24 de junio. Para ello, emplearemos el valor estimado de P(48). Para determinar la cantidad de lluvia de cada uno de esos días, tomamos la diferencia entre las 00:00 del día 23 y las 00:00 del día 24, lo cual nos da la lluvia estimada del 23. Luego, desde las 00:00 del 24 hasta las 00:00 del 25, obtenemos la lluvia estimada del 24, haremos esto con el estimado y con el real, y luego restamos la cantidad del dia real con el estimado tal que queda de la siguiente manera:
 - P(24) = 54.6000 mm y P(72) = 114.8000 mm
 - Con P(48) estimado (82.9100 mm):
     - 23 de junio: 82.9100 mm - 54.6000 mm = 28.3100 mm
@@ -297,7 +297,7 @@ Ya habíamos calculado antes P(48) en la pregunta 1, y ahora lo utilizaremos jun
 
 ![23 junio y 24 junio P(48) real vs estimado](results/p5_lluvia_diaria.png)
 
-Como podemos ver esto nos deja con una diferencia de signos con respecto al dia principalmente, mientras que el 23 de junio la diferencia es que habria caido -0.5100 mm de agua mientras que en el dia 24 de junio hubiera caido +0.5100 mm en ese dia.
+Como podemos ver, el total de los dos días no cambia (60.2000 mm en ambos casos), solo se reparte distinto: con el valor real, 0.5100 mm que el estimado le asignaba al 23 de junio en realidad cayeron el 24. Esto pasa porque P(48) es justo el límite entre los dos días, así que lo que sobra en uno falta en el otro.
 
 ### 5.3 Relación con el Teorema Fundamental del Cálculo
 Pensando en la siguiente Formula tenemos que:
@@ -307,18 +307,18 @@ Pensando en la siguiente Formula tenemos que:
   Como la intensidad de lluvia es la derivada de la lluvia acumulada ($i(t) = P'(t)$), el Teorema Fundamental del Cálculo garantiza que integrar la tasa $i(t)$ entre $0$ y $96\text{ h}$ devuelve la variación neta acumulada $P(96) - P(0)$. Esto une ambas preguntas como operaciones inversas: en la **Pregunta 3** se derivó numéricamente la lluvia acumulada $P(t)$ para obtener su tasa instantánea $i(t)$, mientras que en la **Pregunta 4** se integró numéricamente una tasa de flujo $Q(t)$ para recuperar el volumen total acumulado.
 
 ### 5.4 ¿Qué volumen es más confiable?
-Mi opinión es que los volúmenes proporcionados por los métodos de Simpson son más confiables, ya que se asemejan más a los de la tabla 2, que ofrece promedios diarios, que los del Trapecio o de Boole. Esto es porque, aunque el Trapecio tiene un orden teórico más bajo ($O(h^2)$), tiende a subestimar el área por debajo, mientras que Boole ($O(h^6)$) requiere una curva muy suave para ser exacto. Por su parte, Simpson ($O(h^4)$) logra un mejor equilibrio entre la precisión numérica y los datos disponibles.
+Mi opinión es que los volúmenes más confiables son los de Simpson, porque Simpson 1/3 y Simpson 3/8 son dos métodos distintos y dan casi el mismo resultado (2666.1292 vs 2666.2148 Mm³, una diferencia menor al 0.01 %), lo que indica que el cálculo ya es estable. El Trapecio ($O(h^2)$) une los puntos con rectas y corta la curva en la zona del peak, por eso da menos (2652.2549 Mm³). Newton-Cotes n = 4 ($O(h^6)$) usa un polinomio de grado 4 por bloque, que necesita una curva muy suave y puede oscilar con un peak tan brusco como el del 24 de junio. De todas formas, los cuatro se basan en promedios diarios, así que el error de los datos es mayor que la diferencia entre métodos.
 
 ---
 
 ## Conclusiones
 **Sobre los resultados:**
 
-- **P1:** con Newton de orden 4, reconstruimos $P(48) \approx 82.91$ mm; el valor real era 82.4 mm, lo que representa un error relativo del 0.62 %. La fórmula del error fue correcta en cuanto a la magnitud (0,50 mm frente a 0,51 mm), pero no en el signo, ya que la lluvia no es una función continua: se produce de manera intermitente.
+- **P1:** con Newton de grado 4, reconstruimos $P(48) \approx 82.91$ mm; el valor real era 82.4 mm, lo que representa un error relativo del 0.62 %. La fórmula del error fue correcta en cuanto a la magnitud (0.50 mm frente a 0.51 mm), pero no en el signo, ya que la lluvia no es una función suave: se produce de manera intermitente, con chubascos y pausas.
 - **P2:** El hecho de que Vandermonde y Lagrange proporcionaran el mismo polinomio confirma la unicidad del interpolante. El pico del Maule fue aproximadamente a las **10:36 GMT del 24 de junio** con **5764 m³/s** (grado 3), y a las **09:11 GMT** con **5651 m³/s** (grado 2). Los dos son interpolación.
 - **P3:** La precipitación fue más fuerte a las 78 horas (4.5 mm/h con h = 3 h, aproximadamente 1.04 millones de m³/h en Talca). Con un valor de h igual a 1, la intensidad en ese momento fue de 3.6 mm/h; un h más pequeño representa de mejor manera la intensidad en ese momento. $Q'$ tiene un cambio de signo entre $t=2$ y $t=3$, que es el mismo periodo en el que se produce el máximo de la P2.
 - **P4:** Las cuatro reglas establecieron entre 2652 y 2666 Mm³. Las dos Simpson son casi iguales (≈ 2666 Mm³). El sobrante por el temporal (≈ 2388 Mm³) es mayor que **1.5 veces la capacidad del embalse Colbún**.
-- **P5:** Cayeron sobre Talca aproximadamente 36.1 millones de m³, lo que equivale a unas 14 458 albercas olímpicas. El error de $P(48)$ solo se transmite de un día al siguiente en 0.51 mm, sin cambiar el total.
+- **P5:** Cayeron sobre Talca aproximadamente 36.1 millones de m³, lo que equivale a unas 14 458 piscinas olímpicas. El error de $P(48)$ solo traspasa 0.51 mm de un día al siguiente, sin cambiar el total.
 
 **Sobre los métodos:**
 
