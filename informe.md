@@ -44,7 +44,22 @@ Ejemplos de reemplazo:
 Las de orden 1 son la intensidad media de la lluvia en cada tramo: entre las 45 h y las 54 h llovió más de 2 mm/h, el doble que antes.
 
 ### 1.2 Fórmula de Newton y estimación de P(48)
-_(pendiente)_
+$t = 48$ está a 9 h de $x_0 = 39$ y a 6 h de $x_4 = 54$, así que está más cerca de $x_4$. Por eso usamos la **fórmula regresiva**, con la diagonal de abajo de la tabla:
+
+$$N(t) = P[x_4] + f[x_3,x_4](t-x_4) + f[x_2,x_3,x_4](t-x_4)(t-x_3) + f[x_1,\dots,x_4](t-x_4)(t-x_3)(t-x_2) + f[x_0,\dots,x_4](t-x_4)(t-x_3)(t-x_2)(t-x_1)$$
+
+Reemplazando:
+$$N(48) = 96.8 + 2.0667(-6) + 0.0037(-6)(-3) + (-0.0145)(-6)(-3)(3) + (-0.0024)(-6)(-3)(3)(6)$$
+$$N(48) = 96.8000 - 12.4000 + 0.0667 - 0.7833 - 0.7733 = \mathbf{82.9100 \text{ mm}}$$
+
+(Los términos se calcularon con los coeficientes sin redondear.)
+
+**¿Cambia con la fórmula progresiva?** No. Con la diagonal de arriba:
+$$N(48) = 74.4000 + 8.1000 - 4.2000 + 3.4500 + 1.1600 = 82.9100 \text{ mm}$$
+
+Da lo mismo porque por 5 puntos distintos pasa un **único** polinomio de grado ≤ 4: progresiva y regresiva son dos formas de escribirlo. La diferencia es que en la regresiva los términos corrigen menos (parte en 96.8 y ajusta), mientras que en la progresiva se mueven más. Por eso, si se cortara la fórmula antes, la regresiva aproximaría mejor.
+
+**Interpretación:** a las 00:00 del 24 de junio se habrían acumulado aproximadamente 82.91 mm de lluvia.
 
 ### 1.3 Error estimado con el nodo t = 57
 _(pendiente)_
