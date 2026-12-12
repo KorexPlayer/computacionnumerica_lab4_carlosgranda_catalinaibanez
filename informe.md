@@ -20,7 +20,28 @@ _(pendiente)_
 ## Pregunta 1 — Recuperar el dato perdido (Interpolación de Newton)
 
 ### 1.1 Tabla de diferencias divididas
-_(pendiente)_
+Nodos: $S = \{39, 42, 45, 51, 54\}$. No son equiespaciados porque falta t = 48 (de 45 a 51 hay 6 h).
+
+Fórmulas usadas:
+$$f[x_k, x_{k+1}] = \frac{P(x_{k+1}) - P(x_k)}{x_{k+1} - x_k} \qquad f[x_k, \dots, x_{k+i}] = \frac{f[x_{k+1}, \dots, x_{k+i}] - f[x_k, \dots, x_{k+i-1}]}{x_{k+i} - x_k}$$
+
+| k | $t_k$ [h] | $P(t_k)$ [mm] | Orden 1 | Orden 2 | Orden 3 | Orden 4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 39 | 74.4000 | 0.9000 | -0.0778 | 0.0213 | -0.0024 |
+| 1 | 42 | 77.1000 | 0.4333 | 0.1778 | -0.0145 | |
+| 2 | 45 | 78.4000 | 2.0333 | 0.0037 | | |
+| 3 | 51 | 90.6000 | 2.0667 | | | |
+| 4 | 54 | 96.8000 | | | | |
+
+Cada fila k parte en el nodo $t_k$. Por ejemplo, la fila 1 tiene $f[42,45]$, $f[42,45,51]$ y $f[42,45,51,54]$.
+
+Ejemplos de reemplazo:
+- Orden 1: $f[45, 51] = \frac{90.6 - 78.4}{51 - 45} = \frac{12.2}{6} = 2.0333$ mm/h
+- Orden 2: $f[39, 42, 45] = \frac{0.4333 - 0.9000}{45 - 39} = -0.0778$
+- Orden 3: $f[39, \dots, 51] = \frac{0.1778 - (-0.0778)}{51 - 39} = 0.0213$
+- Orden 4: $f[39, \dots, 54] = \frac{-0.0145 - 0.0213}{54 - 39} = -0.0024$
+
+Las de orden 1 son la intensidad media de la lluvia en cada tramo: entre las 45 h y las 54 h llovió más de 2 mm/h, el doble que antes.
 
 ### 1.2 Fórmula de Newton y estimación de P(48)
 _(pendiente)_
