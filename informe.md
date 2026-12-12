@@ -62,7 +62,20 @@ Da lo mismo porque por 5 puntos distintos pasa un **único** polinomio de grado 
 **Interpretación:** a las 00:00 del 24 de junio se habrían acumulado aproximadamente 82.91 mm de lluvia.
 
 ### 1.3 Error estimado con el nodo t = 57
-_(pendiente)_
+Agregamos $(57, 102.2)$. En Newton solo se agrega una diagonal nueva:
+
+| Orden | Nuevo valor |
+| --- | --- |
+| 1 | $f[54, 57] = 1.8000$ |
+| 2 | $f[51, 54, 57] = -0.0444$ |
+| 3 | $f[45, \dots, 57] = -0.0040$ |
+| 4 | $f[42, \dots, 57] = 0.0007$ |
+| 5 | $f[39, \dots, 57] = 0.000171$ |
+
+$$E(48) \approx f[x_0,\dots,x_5](48-39)(48-42)(48-45)(48-51)(48-54) = 0.000171 \cdot (9)(6)(3)(-3)(-6) = 0.000171 \cdot 2916 = \mathbf{0.5000 \text{ mm}}$$
+
+**Interpretación:** según esta estimación, el valor real estaría unos 0.5 mm **por encima** de 82.91 mm, o sea, cerca de 83.41 mm.
+
 
 ### 1.4 Error real y análisis
 _(pendiente)_
