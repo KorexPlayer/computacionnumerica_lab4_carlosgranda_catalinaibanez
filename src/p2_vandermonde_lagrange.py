@@ -134,3 +134,43 @@ P3_vandermonde = a3 * t_evaluar**3 + a2 * t_evaluar**2 + a1 * t_evaluar + a0
 print(f"  P3(2.5) con Lagrange:    {P3_lagrange:.4f} m³/s")
 print(f"  P3(2.5) con Vandermonde: {P3_vandermonde:.4f} m³/s")
 print(f"  Diferencia: {abs(P3_lagrange - P3_vandermonde):.10f} m³/s")
+
+# derivamos P3, igualamos a 0 y buscamos el peak q es el maximo
+coef_A = 3 * a3
+coef_B = 2 * a2
+coef_C = a1
+
+print("P2.3 - Derivada de P3:")
+print(f"  P3'(t) = {coef_A:.4f} t^2 + {coef_B:.4f} t + {coef_C:.4f}")
+
+# Fórmula general de la cuadrática
+discriminante = coef_B**2 - 4 * coef_A * coef_C
+raiz_1 = (-coef_B + discriminante**0.5) / (2 * coef_A)
+raiz_2 = (-coef_B - discriminante**0.5) / (2 * coef_A)
+
+print(f"  Raíz 1: t = {raiz_1:.4f} días")
+print(f"  Raíz 2: t = {raiz_2:.4f} días")
+
+# Elegimos la raíz que está dentro de los datos osea entre t0 y t3
+if raiz_1 >= 0 and raiz_1 <= 3:
+    t_peak = raiz_1
+else:
+    t_peak = raiz_2
+
+caudal_maximo = a3 * t_peak**3 + a2 * t_peak**2 + a1 * t_peak + a0
+
+# Revisamos que sea un máximo con la segunda derivada
+segunda_derivada = 6 * a3 * t_peak + 2 * a2
+
+print(f"  Raíz con sentido físico: t* = {t_peak:.4f} días")
+print(f"  P3''(t*) = {segunda_derivada:.4f} (negativo = es un máximo)")
+print(f"  Caudal máximo: P3(t*) = {caudal_maximo:.4f} m³/s")
+
+# Pasamos t* a fecha y hora
+dias_completos = int(t_peak)
+horas_con_decimales = (t_peak - dias_completos) * 24
+horas = int(horas_con_decimales)
+minutos = int((horas_con_decimales - horas) * 60)
+dia_del_mes = 22 + dias_completos
+
+print(f"  Fecha y hora del peak: {dia_del_mes} de junio a las {horas:02d}:{minutos:02d} (GMT)")
