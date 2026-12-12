@@ -98,16 +98,83 @@ Valor real recuperado: $P(48) = 82.4$ mm.
 ## Pregunta 2 — Peak de la crecida (Vandermonde y Lagrange)
 
 ### 2.1 Sistema de Vandermonde
-_(pendiente)_
+Nodos: $S = \{0, 1, 2, 3\}$ (22 al 25 de junio). Buscamos $P_3(t) = a_3 t^3 + a_2 t^2 + a_1 t + a_0$ que pase por los 4 puntos. Cada fila de la matriz es $[t^3, t^2, t, 1]$:
+
+$$\begin{bmatrix} 0 & 0 & 0 & 1 \\ 1 & 1 & 1 & 1 \\ 8 & 4 & 2 & 1 \\ 27 & 9 & 3 & 1 \end{bmatrix} \begin{bmatrix} a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} 1072.99 \\ 3442.50 \\ 5481.77 \\ 5210.95 \end{bmatrix}$$
+
+Lo resolvimos con eliminación gaussiana con pivoteo parcial. El pivoteo fue necesario porque la primera fila parte con 0, entonces no se podía usar como pivote. Resultado:
+
+| Coeficiente | Valor |
+| --- | --- |
+| $a_3$ | -329.9750 |
+| $a_2$ | 824.8050 |
+| $a_1$ | 1874.6800 |
+| $a_0$ | 1072.9900 |
+
+$$P_3(t) = -329.9750\,t^3 + 824.8050\,t^2 + 1874.6800\,t + 1072.9900 \quad [\text{m}^3/\text{s}]$$
+
+Verificamos reemplazando en los 4 nodos y se recupera exactamente cada caudal. El $a_3$ negativo tiene sentido: el río sube y después baja, y un cúbico con $a_3 < 0$ termina cayendo.
+
 
 ### 2.2 Forma de Lagrange y verificación en t = 2,5
-_(pendiente)_
+Polinomios base para $\{0, 1, 2, 3\}$:
+
+$$l_0(t) = \frac{(t-1)(t-2)(t-3)}{-6} \quad l_1(t) = \frac{t(t-2)(t-3)}{2} \quad l_2(t) = \frac{t(t-1)(t-3)}{-2} \quad l_3(t) = \frac{t(t-1)(t-2)}{6}$$
+
+$$P_3(t) = 1072.99\,l_0(t) + 3442.50\,l_1(t) + 5481.77\,l_2(t) + 5210.95\,l_3(t)$$
+
+En $t = 2.5$:
+
+| | $l_0$ | $l_1$ | $l_2$ | $l_3$ |
+| --- | --- | --- | --- | --- |
+| Valor en 2.5 | 0.0625 | -0.3125 | 0.9375 | 0.3125 |
+
+Control: $0.0625 - 0.3125 + 0.9375 + 0.3125 = 1$ ✓
+
+$$P_3(2.5) = 1072.99(0.0625) + 3442.50(-0.3125) + 5481.77(0.9375) + 5210.95(0.3125) = 5758.8619 \text{ m}^3/\text{s}$$
+
+Con Vandermonde: $-329.975(2.5)^3 + 824.805(2.5)^2 + 1874.68(2.5) + 1072.99 = 5758.8619$ m³/s.
+
+Las dos formas dan lo mismo porque el polinomio interpolante es **único**: Vandermonde y Lagrange son dos caminos para llegar al mismo $P_3$.
+
 
 ### 2.3 Peak con P₃(t)
-_(pendiente)_
+Derivamos e igualamos a cero:
+
+$$P_3'(t) = 3a_3 t^2 + 2a_2 t + a_1 = -989.9250\,t^2 + 1649.6100\,t + 1874.6800 = 0$$
+
+Con la fórmula general:
+
+$$t = \frac{-1649.61 \pm \sqrt{1649.61^2 - 4(-989.925)(1874.68)}}{2(-989.925)} \;\Rightarrow\; t_1 = -0.7755, \quad t_2 = 2.4419 \text{ días}$$
+
+- $t_1 = -0.7755$ queda **antes** del 22 de junio, fuera de los datos, y ahí $P_3'' > 0$, así que sería un mínimo. No tiene sentido físico.
+- $t_2 = 2.4419$ está dentro de $[0, 3]$ y $P_3''(2.4419) = -3185.0249 < 0$, entonces es un **máximo** ✓
+
+$$t^* = 2.4419 \text{ días} \qquad P_3(t^*) = \mathbf{5764.2986 \text{ m}^3/\text{s}}$$
+
+**Fecha y hora:** $2.4419$ días son 2 días y $0.4419 \cdot 24 = 10.61$ h, o sea, el **24 de junio a las 10:36 GMT**. En hora de Chile (UTC−4 en junio de 2023) serían cerca de las **06:36**.
+
+**Interpretación:** el Maule habría alcanzado su máximo la mañana del 24 de junio, con unos 5764 m³/s, más de 20 veces el caudal que traía antes del temporal (268.15 m³/s).
+
 
 ### 2.4 Peak con el polinomio de grado 2 y comparación
-_(pendiente)_
+Con $\{1, 2, 3\}$ planteamos $P_2(t) = c_2 t^2 + c_1 t + c_0$. Restando ecuaciones seguidas:
+
+$$2c_2 = (5210.95 - 5481.77) - (5481.77 - 3442.50) \;\Rightarrow\; c_2 = -1155.0450$$
+$$c_1 = (5481.77 - 3442.50) - 3c_2 = 5504.4050 \qquad c_0 = 3442.50 - c_2 - c_1 = -906.8600$$
+
+$$P_2'(t) = -2310.0900\,t + 5504.4050 = 0 \;\Rightarrow\; t^* = 2.3828 \text{ días} \qquad P_2(t^*) = \mathbf{5650.9958 \text{ m}^3/\text{s}}$$
+
+Fecha y hora: **24 de junio a las 09:11 GMT** (cerca de las 05:11 en Chile).
+
+| | Grado 3 ($\{0,1,2,3\}$) | Grado 2 ($\{1,2,3\}$) |
+| --- | --- | --- |
+| $t^*$ [días] | 2.4419 | 2.3828 |
+| Fecha y hora (GMT) | 24 jun, 10:36 | 24 jun, 09:11 |
+| Caudal máximo [m³/s] | 5764.2986 | 5650.9958 |
+| ¿Interpolación o extrapolación? | Interpolación ($2.44 \in [0,3]$) | Interpolación ($2.38 \in [1,3]$) |
+
+Los dos coinciden en que el peak fue la mañana del 24 de junio. Se diferencian en ~1.4 h y ~113 m³/s (un 2 %). El de grado 3 incluye el 22 de junio, cuando el río venía subiendo muy rápido, y eso empuja el peak un poco más tarde y más alto. Igual hay que considerar que la tabla tiene **promedios diarios**, así que el peak instantáneo real podría ser mayor que ambos.
 
 ---
 
