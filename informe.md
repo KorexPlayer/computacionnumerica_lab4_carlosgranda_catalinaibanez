@@ -117,7 +117,26 @@ Verificamos reemplazando en los 4 nodos y se recupera exactamente cada caudal. E
 
 
 ### 2.2 Forma de Lagrange y verificación en t = 2,5
-_(pendiente)_
+Polinomios base para $\{0, 1, 2, 3\}$:
+
+$$l_0(t) = \frac{(t-1)(t-2)(t-3)}{-6} \quad l_1(t) = \frac{t(t-2)(t-3)}{2} \quad l_2(t) = \frac{t(t-1)(t-3)}{-2} \quad l_3(t) = \frac{t(t-1)(t-2)}{6}$$
+
+$$P_3(t) = 1072.99\,l_0(t) + 3442.50\,l_1(t) + 5481.77\,l_2(t) + 5210.95\,l_3(t)$$
+
+En $t = 2.5$:
+
+| | $l_0$ | $l_1$ | $l_2$ | $l_3$ |
+| --- | --- | --- | --- | --- |
+| Valor en 2.5 | 0.0625 | -0.3125 | 0.9375 | 0.3125 |
+
+Control: $0.0625 - 0.3125 + 0.9375 + 0.3125 = 1$ ✓
+
+$$P_3(2.5) = 1072.99(0.0625) + 3442.50(-0.3125) + 5481.77(0.9375) + 5210.95(0.3125) = 5758.8619 \text{ m}^3/\text{s}$$
+
+Con Vandermonde: $-329.975(2.5)^3 + 824.805(2.5)^2 + 1874.68(2.5) + 1072.99 = 5758.8619$ m³/s.
+
+Las dos formas dan lo mismo porque el polinomio interpolante es **único**: Vandermonde y Lagrange son dos caminos para llegar al mismo $P_3$.
+
 
 ### 2.3 Peak con P₃(t)
 _(pendiente)_
