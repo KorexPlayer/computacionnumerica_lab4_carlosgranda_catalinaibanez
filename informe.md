@@ -318,7 +318,8 @@ Considero que son mas confiables los volumenes entregados por los metodos de Sim
 | Cosa | Versión |
 |---|---|
 | Python | 3.12.4 |
-| numpy | _(completar)_ |
+| numpy | 2.3.1 |
+| matplotlib | 3.9.0 |
 | Comando | `pip install -r requirements.txt` y luego cada script de `src/` |
 
 ## Prompts utilizados
