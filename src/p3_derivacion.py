@@ -57,7 +57,7 @@ def main():
     #3.3 Conversion de la mayor intensidad en metros cubicos de agua por hora sobre Talca
     #Talca tiene un superficie total de 232 km^2
     superficie_talca_m2 = 232.0 * 1e6 # Pasamos de km a m
-    caudal_lluvia_m3_hora = intensidad_maxima * 0.001 * superficie_talca_m2 # El 0.001 es para pasar de mm a m y poder trabajar
+    caudal_lluvia_m3_hora = intensidad_maxima * 0.001 * superficie_talca_m2 # El 0.001 es para pasar de mm a m^3 y poder trabajar
     print(f"3.3 Volumen por hora sobre Talca ")
     print(f"    {intensidad_maxima:.4f} mm/h * 0.001 m^3/m^2 * 232e6 m^2 = {caudal_lluvia_m3_hora:.4f} m^3/h \n")
 
