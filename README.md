@@ -53,6 +53,7 @@ _al terminar lo veremos jiji_
 
 ## Herramientas de IA utilizadas
 - Claude Opus 5.5 (Anthropic): apoyo paso a paso para organizar el repositorio, escribir el código y explicar los métodos.
+- Gemini Hydrogen 4 (Google): apoyo paso a paso para organizar el repositorio, escribir el código y explicar los métodos
 
 El detalle de cada prompt está en [informe.md](informe.md).
 
