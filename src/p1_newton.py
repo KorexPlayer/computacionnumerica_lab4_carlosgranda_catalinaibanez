@@ -154,7 +154,7 @@ diferencia_entre_formulas = abs(P48_regresiva - P48_progresiva)
 print(f"Diferencia entre regresiva y progresiva: {diferencia_entre_formulas:.10f} mm")
 
 
-# 9. P1.3: agregamos el nodo t = 57 para estimar el error
+# agregamos el nodo t = 57 para estimar el error
 t_nuevo = 57
 
 # Buscamos P(57) en los datos del CSV
@@ -194,3 +194,19 @@ print(f"  Error real (real - estimado): {error_real_con_signo:.4f} mm")
 print(f"  Error absoluto:   {error_absoluto:.4f} mm")
 print(f"  Error relativo:   {error_relativo:.4f} ({error_relativo * 100:.2f} %)")
 print(f"  Error estimado P1.3: {error_estimado:.4f} mm")
+
+# Guardamos la tabla de diferencias divididas en results/
+with open("results/p1_tabla_diferencias_divididas.csv", "w", newline="") as archivo_salida:
+    escritor = csv.writer(archivo_salida)
+    escritor.writerow(["k", "t_h", "P_mm", "orden_1", "orden_2", "orden_3", "orden_4"])
+
+    for k in range(len(nodos_t)):
+        filita = [k, nodos_t[k], nodos_P[k]]
+        for lista_del_orden in [orden_1, orden_2, orden_3, orden_4]:
+            if k < len(lista_del_orden):
+                filita.append(round(lista_del_orden[k], 4))
+            else:
+                filita.append("")
+        escritor.writerow(filita)
+
+print("Tabla guardada en results/p1_tabla_diferencias_divididas.csv")
