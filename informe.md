@@ -139,7 +139,23 @@ Las dos formas dan lo mismo porque el polinomio interpolante es **único**: Vand
 
 
 ### 2.3 Peak con P₃(t)
-_(pendiente)_
+Derivamos e igualamos a cero:
+
+$$P_3'(t) = 3a_3 t^2 + 2a_2 t + a_1 = -989.9250\,t^2 + 1649.6100\,t + 1874.6800 = 0$$
+
+Con la fórmula general:
+
+$$t = \frac{-1649.61 \pm \sqrt{1649.61^2 - 4(-989.925)(1874.68)}}{2(-989.925)} \;\Rightarrow\; t_1 = -0.7755, \quad t_2 = 2.4419 \text{ días}$$
+
+- $t_1 = -0.7755$ queda **antes** del 22 de junio, fuera de los datos, y ahí $P_3'' > 0$, así que sería un mínimo. No tiene sentido físico.
+- $t_2 = 2.4419$ está dentro de $[0, 3]$ y $P_3''(2.4419) = -3185.0249 < 0$, entonces es un **máximo** ✓
+
+$$t^* = 2.4419 \text{ días} \qquad P_3(t^*) = \mathbf{5764.2986 \text{ m}^3/\text{s}}$$
+
+**Fecha y hora:** $2.4419$ días son 2 días y $0.4419 \cdot 24 = 10.61$ h, o sea, el **24 de junio a las 10:36 GMT**. En hora de Chile (UTC−4 en junio de 2023) serían cerca de las **06:36**.
+
+**Interpretación:** el Maule habría alcanzado su máximo la mañana del 24 de junio, con unos 5764 m³/s, más de 20 veces el caudal que traía antes del temporal (268.15 m³/s).
+
 
 ### 2.4 Peak con el polinomio de grado 2 y comparación
 _(pendiente)_
