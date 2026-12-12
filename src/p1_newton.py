@@ -18,7 +18,7 @@ with open("data/lluvia_talca.csv") as archivo:
 
 print("Datos leídos:", len(tiempos_horas))
 
-# Elijo 5 nodos cualquiera
+# Elijo los 5 nodos del enunciado
 nodos_elegidos = [39, 42, 45, 51, 54]
 
 nodos_t = []
