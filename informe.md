@@ -176,6 +176,8 @@ Fecha y hora: **24 de junio a las 09:11 GMT** (cerca de las 05:11 en Chile).
 
 Los dos coinciden en que el peak fue la mañana del 24 de junio. Se diferencian en ~1.4 h y ~113 m³/s (un 2 %). El de grado 3 incluye el 22 de junio, cuando el río venía subiendo muy rápido, y eso empuja el peak un poco más tarde y más alto. Igual hay que considerar que la tabla tiene **promedios diarios**, así que el peak instantáneo real podría ser mayor que ambos.
 
+![Peak de la crecida](results/p2_peak_crecida.png)
+
 ---
 
 ## Pregunta 3 — Tasas de variación (Diferenciación numérica)

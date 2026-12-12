@@ -4,6 +4,7 @@
 
 import csv
 import numpy as np
+import matplotlib.pyplot as plt
 
 # primero leemos los datos del csv
 tiempo_en_dias = []
@@ -230,3 +231,50 @@ print("Verificación con NumPy (np.linalg.solve):")
 for i in range(len(solucion)):
     diferencia = abs(solucion[i] - solucion_numpy[i])
     print(f"  {nombres_coeficientes[i]}: nuestro = {solucion[i]:.4f} | numpy = {solucion_numpy[i]:.4f} | diferencia = {diferencia:.2e}")
+    
+# 9. Gráfico del peak de la crecida
+# Datos reales que vamos a mostrar del 20 al 28
+dias_para_mostrar = []
+caudal_para_mostrar = []
+
+for i in range(len(tiempo_en_dias)):
+    if tiempo_en_dias[i] >= -2 and tiempo_en_dias[i] <= 6:
+        dias_para_mostrar.append(tiempo_en_dias[i])
+        caudal_para_mostrar.append(caudal_m3s[i])
+
+# Puntitos de la curva P3 entre t = 0 y t = 3 es aprox cada 0.01 dias
+paso = 0.01
+
+t_curva_3 = []
+Q_curva_3 = []
+t_actual = 0
+while t_actual <= 3:
+    t_curva_3.append(t_actual)
+    Q_curva_3.append(a3 * t_actual**3 + a2 * t_actual**2 + a1 * t_actual + a0)
+    t_actual = t_actual + paso
+
+# Puntitos de la curva P2 entre t = 1 y t = 3
+t_curva_2 = []
+Q_curva_2 = []
+t_actual = 1
+while t_actual <= 3:
+    t_curva_2.append(t_actual)
+    Q_curva_2.append(c2 * t_actual**2 + c1 * t_actual + c0)
+    t_actual = t_actual + paso
+
+# Dibujamos todo
+plt.figure(figsize=(9, 5))
+plt.plot(dias_para_mostrar, caudal_para_mostrar, "o--", color="gray", label="Caudal medio diario (Tabla 2)")
+plt.plot(t_curva_3, Q_curva_3, color="tab:blue", label="P3(t) grado 3, nodos {0,1,2,3}")
+plt.plot(t_curva_2, Q_curva_2, color="tab:orange", label="P2(t) grado 2, nodos {1,2,3}")
+plt.plot(t_peak, caudal_maximo, "*", color="tab:blue", markersize=15, label=f"Peak grado 3: {caudal_maximo:.0f} m³/s")
+plt.plot(t_peak_grado_2, caudal_maximo_grado_2, "*", color="tab:orange", markersize=15, label=f"Peak grado 2: {caudal_maximo_grado_2:.0f} m³/s")
+
+plt.xlabel("t [días desde el 22 de junio]")
+plt.ylabel("Q [m³/s]")
+plt.title("Peak de la crecida del río Maule, junio 2023")
+plt.legend()
+plt.grid(True)
+
+plt.savefig("results/p2_peak_crecida.png", dpi=150)
+print("Gráfico guardado en results/p2_peak_crecida.png")
