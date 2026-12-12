@@ -24,6 +24,14 @@ def cargar_lluvia(ruta_csv):
 def derivada_central_3pts(f_mas, f_menos, h):
     return (f_mas - f_menos) / (2.0 * h)
 
+def guardar_tabla_csv(ruta_csv, encabezados, datos_dict):
+    os.makedirs(os.path.dirname(ruta_csv), exist_ok=True)
+    with open(ruta_csv, mode="w", newline="", encoding="utf-8") as archivo:
+        escritor = csv.writer(archivo)
+        escritor.writerow(encabezados)
+        for clave, valor in datos_dict.items():
+            escritor.writerow([clave, f"{valor:.4f}"])
+
 def main():
     direccion_base = os.path.join(os.path.dirname(__file__), "..", "data")
     lluvia = cargar_lluvia(os.path.join(direccion_base, "lluvia_talca.csv"))
@@ -76,6 +84,19 @@ def main():
 
     print(f"    Subio mas rapido: dia t = {dia_subida} ({tasas_maule[dia_subida]:.4f} (m^3/s)/dia)")
     print(f"    Bajo mas rapido:  dia t = {dia_bajada} ({tasas_maule[dia_bajada]:.4f} (m^3/s)/dia)")
+
+    #Zona para generar CSV
+    base_results = os.path.join(os.path.dirname(__file__), "..", "results")
+    guardar_tabla_csv(
+        os.path.join(base_results, "p3_intensidad_lluvia.csv"),
+        ["t_h", "P_prima_mm_h"],
+        intensidades,
+    )
+    guardar_tabla_csv(
+        os.path.join(base_results, "p3_tasa_caudal.csv"),
+        ["t_dias", "Q_prima_m3s_dia"],
+        tasas_maule,
+    )
 
 if __name__ == "__main__":
     main()
