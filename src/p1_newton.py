@@ -3,6 +3,7 @@
 
 import csv
 import matplotlib.pyplot as plt
+import numpy as np
 
 # 1. Leemos la tabla del csv
 tiempos_horas = []
@@ -253,3 +254,12 @@ plt.grid(True)
 
 plt.savefig("results/p1_interpolacion_newton.png", dpi=150)
 print("Gráfico guardado en results/p1_interpolacion_newton.png")
+
+# Verificación con NumPy lo usamos para comparar el metodo
+coeficientes_numpy = np.polyfit(nodos_t, nodos_P, 4)
+P48_numpy = np.polyval(coeficientes_numpy, t_buscada)
+
+print("Verificación con NumPy (np.polyfit + np.polyval):")
+print(f"  P(48) con Newton: {P48_regresiva:.4f} mm")
+print(f"  P(48) con NumPy:  {P48_numpy:.4f} mm")
+print(f"  Diferencia: {abs(P48_regresiva - P48_numpy):.2e} mm")
