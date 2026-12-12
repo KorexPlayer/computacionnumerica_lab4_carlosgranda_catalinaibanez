@@ -98,7 +98,23 @@ Valor real recuperado: $P(48) = 82.4$ mm.
 ## Pregunta 2 — Peak de la crecida (Vandermonde y Lagrange)
 
 ### 2.1 Sistema de Vandermonde
-_(pendiente)_
+Nodos: $S = \{0, 1, 2, 3\}$ (22 al 25 de junio). Buscamos $P_3(t) = a_3 t^3 + a_2 t^2 + a_1 t + a_0$ que pase por los 4 puntos. Cada fila de la matriz es $[t^3, t^2, t, 1]$:
+
+$$\begin{bmatrix} 0 & 0 & 0 & 1 \\ 1 & 1 & 1 & 1 \\ 8 & 4 & 2 & 1 \\ 27 & 9 & 3 & 1 \end{bmatrix} \begin{bmatrix} a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} 1072.99 \\ 3442.50 \\ 5481.77 \\ 5210.95 \end{bmatrix}$$
+
+Lo resolvimos con eliminación gaussiana con pivoteo parcial. El pivoteo fue necesario porque la primera fila parte con 0, entonces no se podía usar como pivote. Resultado:
+
+| Coeficiente | Valor |
+| --- | --- |
+| $a_3$ | -329.9750 |
+| $a_2$ | 824.8050 |
+| $a_1$ | 1874.6800 |
+| $a_0$ | 1072.9900 |
+
+$$P_3(t) = -329.9750\,t^3 + 824.8050\,t^2 + 1874.6800\,t + 1072.9900 \quad [\text{m}^3/\text{s}]$$
+
+Verificamos reemplazando en los 4 nodos y se recupera exactamente cada caudal. El $a_3$ negativo tiene sentido: el río sube y después baja, y un cúbico con $a_3 < 0$ termina cayendo.
+
 
 ### 2.2 Forma de Lagrange y verificación en t = 2,5
 _(pendiente)_
