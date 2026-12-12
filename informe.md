@@ -9,43 +9,189 @@ Laboratorio 4, Computación Numérica.
 | Asignatura | Computación Numérica (INF-321) — Ingeniería Civil Informática, UCM |
 | Docente | Juan Manuel Cabezas Contardo |
 | Sección | 2 |
-| Fecha | Talca, _(completar)_ de diciembre de 2026 |
+| Fecha | Talca, 12 de diciembre de 2026 |
 | Repositorio | https://github.com/KorexPlayer/computacionnumerica_lab4_carlosgranda_catalinaibanez |
 
 ## Planteamiento
-_(pendiente)_
+Entre el 22 y el 26 de junio de 2023, un sistema frontal acompañado de un río atmosférico descargó lluvias intensas sobre la zona centro-sur de Chile. En el Maule, el río creció tanto que se evacuó a cerca de 1.800 personas en Constitución. En este laboratorio usamos métodos numéricos para analizar ese evento con dos registros reales:
+
+- **Tabla 1 — Lluvia acumulada en Talca** $P(t)$ [mm], cada 3 h, desde el 22 de junio a las 00:00 ($t = 0$) hasta el 26 de junio ($t = 96$ h). El sensor no registró el dato de $t = 48$ h. Fuente: reanálisis ERA5 (estimación de modelo, no estación DMC).
+- **Tabla 2 — Caudal medio diario del río Maule** cerca de Constitución $Q(t)$ [m³/s], del 15 de junio al 15 de julio, con $t = 0$ el 22 de junio. Fuente: GloFAS, fechas en GMT.
+
+Con estos datos respondemos cinco preguntas:
+
+1. **Interpolación de Newton:** reconstruir el dato perdido $P(48)$ y estimar su error.
+2. **Vandermonde y Lagrange:** encontrar cuándo y cuánto fue el peak de la crecida.
+3. **Diferenciación numérica:** calcular la intensidad de la lluvia $P'(t)$ y la rapidez con que subió y bajó el río $Q'(t)$.
+4. **Integración de Newton-Cotes:** calcular el volumen de agua que evacuó el Maule en 12 días y compararlo con el embalse Colbún.
+5. **Volúmenes llovidos:** calcular el agua que cayó sobre Talca y relacionar derivación e integración.
+
+Todos los métodos están implementados por nosotros en Python (`src/`), trabajamos con 4 decimales y NumPy se usó solo para verificar.
 
 ---
 
 ## Pregunta 1 — Recuperar el dato perdido (Interpolación de Newton)
 
 ### 1.1 Tabla de diferencias divididas
-_(pendiente)_
+Nodos: $S = \{39, 42, 45, 51, 54\}$. No son equiespaciados porque falta t = 48 (de 45 a 51 hay 6 h).
+
+Fórmulas usadas:
+$$f[x_k, x_{k+1}] = \frac{P(x_{k+1}) - P(x_k)}{x_{k+1} - x_k} \qquad f[x_k, \dots, x_{k+i}] = \frac{f[x_{k+1}, \dots, x_{k+i}] - f[x_k, \dots, x_{k+i-1}]}{x_{k+i} - x_k}$$
+
+| k | $t_k$ [h] | $P(t_k)$ [mm] | Orden 1 | Orden 2 | Orden 3 | Orden 4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 39 | 74.4000 | 0.9000 | -0.0778 | 0.0213 | -0.0024 |
+| 1 | 42 | 77.1000 | 0.4333 | 0.1778 | -0.0145 | |
+| 2 | 45 | 78.4000 | 2.0333 | 0.0037 | | |
+| 3 | 51 | 90.6000 | 2.0667 | | | |
+| 4 | 54 | 96.8000 | | | | |
+
+Cada fila k parte en el nodo $t_k$. Por ejemplo, la fila 1 tiene $f[42,45]$, $f[42,45,51]$ y $f[42,45,51,54]$.
+
+Ejemplos de reemplazo:
+- Orden 1: $f[45, 51] = \frac{90.6 - 78.4}{51 - 45} = \frac{12.2}{6} = 2.0333$ mm/h
+- Orden 2: $f[39, 42, 45] = \frac{0.4333 - 0.9000}{45 - 39} = -0.0778$
+- Orden 3: $f[39, \dots, 51] = \frac{0.1778 - (-0.0778)}{51 - 39} = 0.0213$
+- Orden 4: $f[39, \dots, 54] = \frac{-0.0145 - 0.0213}{54 - 39} = -0.0024$
+
+Las de orden 1 son la intensidad media de la lluvia en cada tramo: entre las 45 h y las 54 h llovió más de 2 mm/h, el doble que antes.
 
 ### 1.2 Fórmula de Newton y estimación de P(48)
-_(pendiente)_
+$t = 48$ está a 9 h de $x_0 = 39$ y a 6 h de $x_4 = 54$, así que está más cerca de $x_4$. Por eso usamos la **fórmula regresiva**, con la diagonal de abajo de la tabla:
+
+$$N(t) = P[x_4] + f[x_3,x_4](t-x_4) + f[x_2,x_3,x_4](t-x_4)(t-x_3) + f[x_1,\dots,x_4](t-x_4)(t-x_3)(t-x_2) + f[x_0,\dots,x_4](t-x_4)(t-x_3)(t-x_2)(t-x_1)$$
+
+Reemplazando:
+$$N(48) = 96.8 + 2.0667(-6) + 0.0037(-6)(-3) + (-0.0145)(-6)(-3)(3) + (-0.0024)(-6)(-3)(3)(6)$$
+$$N(48) = 96.8000 - 12.4000 + 0.0667 - 0.7833 - 0.7733 = \mathbf{82.9100 \text{ mm}}$$
+
+(Los términos se calcularon con los coeficientes sin redondear.)
+
+**¿Cambia con la fórmula progresiva?** No. Con la diagonal de arriba:
+$$N(48) = 74.4000 + 8.1000 - 4.2000 + 3.4500 + 1.1600 = 82.9100 \text{ mm}$$
+
+Da lo mismo porque por 5 puntos distintos pasa un **único** polinomio de grado ≤ 4: progresiva y regresiva son dos formas de escribirlo. La diferencia es que en la regresiva los términos corrigen menos (parte en 96.8 y ajusta), mientras que en la progresiva se mueven más. Por eso, si se cortara la fórmula antes, la regresiva aproximaría mejor.
+
+**Interpretación:** a las 00:00 del 24 de junio se habrían acumulado aproximadamente 82.91 mm de lluvia.
 
 ### 1.3 Error estimado con el nodo t = 57
-_(pendiente)_
+Agregamos $(57, 102.2)$. En Newton solo se agrega una diagonal nueva:
+
+| Orden | Nuevo valor |
+| --- | --- |
+| 1 | $f[54, 57] = 1.8000$ |
+| 2 | $f[51, 54, 57] = -0.0444$ |
+| 3 | $f[45, \dots, 57] = -0.0040$ |
+| 4 | $f[42, \dots, 57] = 0.0007$ |
+| 5 | $f[39, \dots, 57] = 0.000171$ |
+
+$$E(48) \approx f[x_0,\dots,x_5](48-39)(48-42)(48-45)(48-51)(48-54) = 0.000171 \cdot (9)(6)(3)(-3)(-6) = 0.000171 \cdot 2916 = \mathbf{0.5000 \text{ mm}}$$
+
+**Interpretación:** según esta estimación, el valor real estaría unos 0.5 mm **por encima** de 82.91 mm, o sea, cerca de 83.41 mm.
+
 
 ### 1.4 Error real y análisis
-_(pendiente)_
+Valor real recuperado: $P(48) = 82.4$ mm.
+
+| | Valor |
+| --- | --- |
+| Error real (real − estimado) | $82.4 - 82.91 = -0.5100$ mm |
+| Error absoluto | $\lvert -0.5100 \rvert = 0.5100$ mm |
+| Error relativo | $\frac{0.5100}{82.4} = 0.0062$ (0.62 %) |
+| Error estimado (P1.3) | $+0.5000$ mm |
+
+**Magnitud:** casi igual (0.50 vs 0.51 mm). La fórmula del error acertó el tamaño, y un 0.62 % es un error chico.
+
+**Signo:** opuesto. La estimación decía que el real estaba por encima, pero está por debajo: el polinomio **sobreestimó** la lluvia.
+
+**¿Qué hipótesis no se cumple?** La fórmula del error supone que P(t) es suave, con 5 derivadas continuas, y que la derivada quinta se porta parecido en todo el intervalo. La lluvia no es así: cae a ratos (chubascos, pausas, cambios bruscos de intensidad), entonces el nodo t = 57 no representa lo que pasó cerca de t = 48. Además, los datos vienen de un modelo (ERA5) y están redondeados a 0.1 mm.
+
+![Interpolación de Newton](results/p1_interpolacion_newton.png)
 
 ---
 
 ## Pregunta 2 — Peak de la crecida (Vandermonde y Lagrange)
 
 ### 2.1 Sistema de Vandermonde
-_(pendiente)_
+Nodos: $S = \{0, 1, 2, 3\}$ (22 al 25 de junio). Buscamos $P_3(t) = a_3 t^3 + a_2 t^2 + a_1 t + a_0$ que pase por los 4 puntos. Cada fila de la matriz es $[t^3, t^2, t, 1]$:
+
+$$\begin{bmatrix} 0 & 0 & 0 & 1 \\ 1 & 1 & 1 & 1 \\ 8 & 4 & 2 & 1 \\ 27 & 9 & 3 & 1 \end{bmatrix} \begin{bmatrix} a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} 1072.99 \\ 3442.50 \\ 5481.77 \\ 5210.95 \end{bmatrix}$$
+
+Lo resolvimos con eliminación gaussiana con pivoteo parcial. El pivoteo fue necesario porque la primera fila parte con 0, entonces no se podía usar como pivote. Resultado:
+
+| Coeficiente | Valor |
+| --- | --- |
+| $a_3$ | -329.9750 |
+| $a_2$ | 824.8050 |
+| $a_1$ | 1874.6800 |
+| $a_0$ | 1072.9900 |
+
+$$P_3(t) = -329.9750\,t^3 + 824.8050\,t^2 + 1874.6800\,t + 1072.9900 \quad [\text{m}^3/\text{s}]$$
+
+Verificamos reemplazando en los 4 nodos y se recupera exactamente cada caudal. El $a_3$ negativo tiene sentido: el río sube y después baja, y un cúbico con $a_3 < 0$ termina cayendo.
+
 
 ### 2.2 Forma de Lagrange y verificación en t = 2,5
-_(pendiente)_
+Polinomios base para $\{0, 1, 2, 3\}$:
+
+$$l_0(t) = \frac{(t-1)(t-2)(t-3)}{-6} \quad l_1(t) = \frac{t(t-2)(t-3)}{2} \quad l_2(t) = \frac{t(t-1)(t-3)}{-2} \quad l_3(t) = \frac{t(t-1)(t-2)}{6}$$
+
+$$P_3(t) = 1072.99\,l_0(t) + 3442.50\,l_1(t) + 5481.77\,l_2(t) + 5210.95\,l_3(t)$$
+
+En $t = 2.5$:
+
+| | $l_0$ | $l_1$ | $l_2$ | $l_3$ |
+| --- | --- | --- | --- | --- |
+| Valor en 2.5 | 0.0625 | -0.3125 | 0.9375 | 0.3125 |
+
+Control: $0.0625 - 0.3125 + 0.9375 + 0.3125 = 1$ ✓
+
+$$P_3(2.5) = 1072.99(0.0625) + 3442.50(-0.3125) + 5481.77(0.9375) + 5210.95(0.3125) = 5758.8619 \text{ m}^3/\text{s}$$
+
+Con Vandermonde: $-329.975(2.5)^3 + 824.805(2.5)^2 + 1874.68(2.5) + 1072.99 = 5758.8619$ m³/s.
+
+Las dos formas dan lo mismo porque el polinomio interpolante es **único**: Vandermonde y Lagrange son dos caminos para llegar al mismo $P_3$.
+
 
 ### 2.3 Peak con P₃(t)
-_(pendiente)_
+Derivamos e igualamos a cero:
+
+$$P_3'(t) = 3a_3 t^2 + 2a_2 t + a_1 = -989.9250\,t^2 + 1649.6100\,t + 1874.6800 = 0$$
+
+Con la fórmula general:
+
+$$t = \frac{-1649.61 \pm \sqrt{1649.61^2 - 4(-989.925)(1874.68)}}{2(-989.925)} \;\Rightarrow\; t_1 = -0.7755, \quad t_2 = 2.4419 \text{ días}$$
+
+- $t_1 = -0.7755$ queda **antes** del 22 de junio, fuera de los datos, y ahí $P_3'' > 0$, así que sería un mínimo. No tiene sentido físico.
+- $t_2 = 2.4419$ está dentro de $[0, 3]$ y $P_3''(2.4419) = -3185.0249 < 0$, entonces es un **máximo** ✓
+
+$$t^* = 2.4419 \text{ días} \qquad P_3(t^*) = \mathbf{5764.2986 \text{ m}^3/\text{s}}$$
+
+**Fecha y hora:** $2.4419$ días son 2 días y $0.4419 \cdot 24 = 10.61$ h, o sea, el **24 de junio a las 10:36 GMT**. En hora de Chile (UTC−4 en junio de 2023) serían cerca de las **06:36**.
+
+**Interpretación:** el Maule habría alcanzado su máximo la mañana del 24 de junio, con unos 5764 m³/s, más de 20 veces el caudal que traía antes del temporal (268.15 m³/s).
+
 
 ### 2.4 Peak con el polinomio de grado 2 y comparación
-_(pendiente)_
+Con $\{1, 2, 3\}$ planteamos $P_2(t) = c_2 t^2 + c_1 t + c_0$. Restando ecuaciones seguidas:
+
+$$2c_2 = (5210.95 - 5481.77) - (5481.77 - 3442.50) \;\Rightarrow\; c_2 = -1155.0450$$
+$$c_1 = (5481.77 - 3442.50) - 3c_2 = 5504.4050 \qquad c_0 = 3442.50 - c_2 - c_1 = -906.8600$$
+
+$$P_2'(t) = -2310.0900\,t + 5504.4050 = 0 \;\Rightarrow\; t^* = 2.3828 \text{ días} \qquad P_2(t^*) = \mathbf{5650.9958 \text{ m}^3/\text{s}}$$
+
+Fecha y hora: **24 de junio a las 09:11 GMT** (cerca de las 05:11 en Chile).
+
+| | Grado 3 ($\{0,1,2,3\}$) | Grado 2 ($\{1,2,3\}$) |
+| --- | --- | --- |
+| $t^*$ [días] | 2.4419 | 2.3828 |
+| Fecha y hora (GMT) | 24 jun, 10:36 | 24 jun, 09:11 |
+| Caudal máximo [m³/s] | 5764.2986 | 5650.9958 |
+| ¿Interpolación o extrapolación? | Interpolación ($2.44 \in [0,3]$) | Interpolación ($2.38 \in [1,3]$) |
+
+Los dos coinciden en que el peak fue la mañana del 24 de junio. Se diferencian en ~1.4 h y ~113 m³/s (un 2 %). El de grado 3 incluye el 22 de junio, cuando el río venía subiendo muy rápido, y eso empuja el peak un poco más tarde y más alto. Igual hay que considerar que la tabla tiene **promedios diarios**, así que el peak instantáneo real podría ser mayor que ambos.
+
+![Peak de la crecida](results/p2_peak_crecida.png)
 
 ---
 
@@ -153,14 +299,27 @@ Considero que son mas confiables los volumenes entregados por los metodos de Sim
 ---
 
 ## Conclusiones
-_(pendiente)_
+**Sobre los resultados:**
+
+- **P1:** con Newton de grado 4 reconstruimos $P(48) \approx 82.91$ mm, contra 82.4 mm reales (error relativo de 0.62 %). La fórmula del error acertó la magnitud (0.50 vs 0.51 mm), pero no el signo, porque la lluvia no es una función suave: cae a ratos.
+- **P2:** Vandermonde y Lagrange entregaron el mismo polinomio, lo que confirma que el interpolante es único. El peak del Maule fue cerca del **24 de junio a las 10:36 GMT** con unos **5764 m³/s** (grado 3), y con grado 2 dio 09:11 GMT y 5651 m³/s. Ambos son interpolación.
+- **P3:** la lluvia fue más intensa en $t = 78$ h (4.5 mm/h con $h = 3$ h, unos 1.04 millones de m³/h sobre Talca). Con $h = 1$ h bajó a 3.6 mm/h: un $h$ más chico representa mejor la intensidad en ese instante. $Q'$ cambia de signo entre $t = 2$ y $t = 3$, lo que coincide con el peak de la P2.
+- **P4:** las cuatro reglas dieron entre 2652 y 2666 Mm³. Las dos Simpson casi coinciden (≈ 2666 Mm³). El exceso por el temporal (≈ 2388 Mm³) equivale a más de **1.5 veces el embalse Colbún**.
+- **P5:** sobre Talca cayeron unos 36.1 millones de m³, como 14 458 piscinas olímpicas. El error de $P(48)$ solo traspasa 0.51 mm de un día al otro, sin cambiar el total.
+
+**Sobre los métodos:**
+
+- Cuando exigen las mismas condiciones, los métodos de interpolación dan el mismo polinomio. Elegir uno u otro es cuestión de **comodidad de cálculo**, no de precisión: Newton sirve para agregar nodos (P1.3) y Vandermonde/Lagrange para tener el polinomio explícito y derivarlo (P2).
+- El Teorema Fundamental del Cálculo une todo: derivar la lluvia acumulada da la intensidad (P3), e integrar una tasa da un total acumulado (P4 y P5).
+- La mayor limitación no fue el orden del error de las fórmulas, sino los **datos**: la lluvia viene de un modelo con 0.1 mm de resolución, y el caudal son **promedios diarios**, no mediciones instantáneas. Por eso los resultados son buenas estimaciones del evento, pero no valores exactos.
 
 ## Reproducibilidad
 
 | Cosa | Versión |
 |---|---|
 | Python | 3.12.4 |
-| numpy | _(completar)_ |
+| numpy | 2.3.1 |
+| matplotlib | 3.9.0 |
 | Comando | `pip install -r requirements.txt` y luego cada script de `src/` |
 
 ## Prompts utilizados
@@ -174,7 +333,12 @@ _(pendiente)_
 | 5 | P3 | Gemini Hydrogen 4 | Escribe una función en Python puro usando csv.DictReader llamada cargar_caudal(ruta_csv) que lea un CSV con columnas t_dias y Q_m3s, convierta t_dias a entero y Q_m3s a flotante, y retorne un diccionario {t_dias: Q_m3s}. | La funcion entregada | Verifique que los datos fuesen los mismos que los que existian dentro del documento csv.|
 | 6 | P3.1 y P3.4 | Gemini Hydrogen 4 | En Python puro usando csv y os, escribe una función guardar_tabla_csv(ruta_csv, encabezados, datos_dict) que cree la carpeta destino con os.makedirs(..., exist_ok=True) y guarde un CSV UTF-8 con encabezados y cada par (clave, valor) de datos_dict formateado a 4 decimales. Luego, al final de main() en p3_derivacion.py, úsala para exportar el diccionario intensidades a ../results/p3_intensidad_lluvia.csv (columnas t_h, P_prima_mm_h) y el diccionario tasas_q a ../results/p3_tasa_caudal.csv (columnas t_dias, Q_prima_m3s_dia). | El codigo entregado|Para verificarlo revise que los datos de las tablas fueran concordantes entre los datos y el csv|
 | 7 | P5.3 | Gemini Hydrogen 4 | Explica por qué $P(96) - P(0)$ corresponde a la integral definida de la intensidad de lluvia $i(t)$ entre $0$ y $96$ horas usando el Teorema Fundamental del Cálculo, y relaciona este resultado con la derivación numérica de la lluvia acumulada (Pregunta 3) y la integración numérica del caudal para obtener volumen acumulado (Pregunta 4). | La respuesta entregada | Para verificar esto me fui al libro Cálculo de una variable Trascendentes Tempranas Séptima Edicion James Stewart, en donde en la pagina 393 en el apartado de "La derivacion y la integracion como procesos inversos" Hablan del mismo tema, siendo que si se deriva P'(t) y luego se integra i(t) entonces la respuesta seria la diferencia de los limites pero en P'(t), luego revisando los calculos tiene sentido que uno sea integracion y la otra derivacion.|
+| 8 | P1.1 a P1.4 | Claude Opus 5.5 | "para newton quiero usar el valor del numerito b0, b1, etc para buscar el valor de cada orden pero en codigo no se como poner la parte de las diferencias, como sería en código" | Código de las diferencias divididas por orden, elección de los coeficientes b0–b4 de la diagonal y evaluación de Newton en t = 48 | Calculé a mano f[39,42] = 0.9000, f[42,45] = 0.4333 y f[45,51] = 2.0333, y coincidieron con el código. La progresiva y la regresiva dieron el mismo P(48) = 82.9100 mm |
+| 9 | P1 y P2 | Claude Opus 5.5 | "para hacer la verificación con numpy exactamente como se hace y que valores tengo que tomar?" | Uso de np.polyfit/np.polyval en P1 y np.linalg.solve en P2, usando nuestros mismos nodos y matriz | En P1 NumPy dio P(48) = 82.9100 mm, igual que Newton (diferencia ≈ 10⁻¹¹). En P2 los coeficientes coincidieron con nuestro Gauss (diferencia ≈ 10⁻¹²) |
+| 10 | P2.3 y P2.4 | Claude Opus 5.5 | "puedes revisarme si la formula cuadratica está bien y también, para revisar los maximos puedo tomar las raices que ya tenia dentro de los datos y otro cosa como algo asi de seundo maximo" | Revisión de la fórmula cuadrática aplicada a P₃'(t), criterio de elegir la raíz dentro de [0, 3] y uso de la segunda derivada para confirmar el máximo | Evalué P₃' en la raíz y obtuve ≈ 0. P₃''(2.4419) = -3185.02 < 0 confirma máximo, y en la otra raíz P₃'' > 0 (mínimo) |
+| 11 | P1 y P2 (results) | Claude Opus 5.5 | "quiero mostrar los graficos pero que se guarden en ese apartado chiquito que tenemos de results, como hago que viaje para alla" | Uso de plt.savefig con la ruta results/ para guardar los gráficos de P1 y P2, y la opción de rutas con os | Corrí los scripts desde la raíz y revisé que p1_interpolacion_newton.png y p2_peak_crecida.png aparecieran en results/ y se vieran en el informe |
 
+**Error de la IA detectado:** el README que propuso la IA tenía mal el nombre del archivo `lluvia_talca_horaria_Extra.csv` (lo escribió con minúscula). Lo detectamos porque el código de P3 lo usa con E mayúscula, y lo corregimos.
 
 ## Fuentes
 - Enunciado del Laboratorio 4 «Sistema frontal de junio 2023 en el Maule», Computación Numérica (INF-321), UCM, diciembre de 2026.

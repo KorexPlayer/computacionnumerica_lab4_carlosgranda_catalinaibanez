@@ -9,7 +9,7 @@ Computación Numérica (INF-321), Sección 2, Ingeniería Civil Informática, UC
 
 ## Datos
 - `data/lluvia_talca.csv`: lluvia acumulada en Talca cada 3 h, del 22 al 25 de junio (ERA5). Falta el dato de t = 48 h.
-- `data/lluvia_talca_horaria_extra.csv`: lecturas horarias P(77) y P(79).
+- `data/lluvia_talca_horaria_Extra.csv`: lecturas horarias P(77) y P(79).
 - `data/caudal_maule.csv`: caudal medio diario del Maule cerca de Constitución, del 15 de junio al 15 de julio (GloFAS).
 
 ## Requisitos
@@ -49,10 +49,17 @@ computacionnumerica_lab4_carlosgranda_catalinaibanez/
 ```
 
 ## Resultado resumido
-_al terminar lo veremos jiji_
+
+| Pregunta | Resultado |
+|---|---|
+| P1 — Dato perdido | P(48) ≈ 82.9100 mm con Newton grado 4 (real: 82.4 mm, error relativo 0.62 %) |
+| P2 — Peak de la crecida | t* = 2.4419 días → 24 de junio, 10:36 GMT, con Q ≈ 5764.30 m³/s |
+| P3 — Mayor intensidad | 4.5000 mm/h en t = 78 h (≈ 1 044 000 m³/h sobre Talca) |
+| P4 — Volumen del Maule (Simpson 1/3) | 2666.1292 Mm³; exceso de 2388.1113 Mm³ ≈ 154.67 % de Colbún |
+| P5 — Lluvia total en Talca | 36 145 600 m³ ≈ 14 458 piscinas olímpicas |
 
 ## Herramientas de IA utilizadas
-- Claude Opus 5.5 (Anthropic): apoyo paso a paso para organizar el repositorio, escribir el código y explicar los métodos.
+- Claude Opus 5.5 (Anthropic): guía paso a paso para la Pregunta 1 (diferencias divididas y Newton) y la Pregunta 2 (Vandermonde, Lagrange y peak) y organización del repositorio con ramas.
 - Gemini Hydrogen 4 (Google): apoyo paso a paso para organizar el repositorio, escribir el código y explicar los métodos
 
 El detalle de cada prompt está en [informe.md](informe.md).
