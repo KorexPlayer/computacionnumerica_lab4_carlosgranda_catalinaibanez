@@ -45,3 +45,57 @@ print("Matriz A:")
 for filita in matriz_A:
     print("  ", filita)
 print("Vector B:", vector_B)
+
+# 4. luego resolvemos matriz A X = B con eliminación gaussiana y pivoteo parcial
+# Copiamos la matriz y el vector porque no queremos cambiar exactactamente los originales
+matriz_copia = []
+for filita in matriz_A:
+    matriz_copia.append(filita[:])
+vector_copia = vector_B[:]
+
+cantidad_de_ecuaciones = 4
+
+for columna in range(cantidad_de_ecuaciones):
+    # buscamos la filita con el número más grande en esta columna para hacer un pivoteo
+    fila_del_pivote = columna
+    for fila_de_abajo in range(columna + 1, cantidad_de_ecuaciones):
+        if abs(matriz_copia[fila_de_abajo][columna]) > abs(matriz_copia[fila_del_pivote][columna]):
+            fila_del_pivote = fila_de_abajo
+
+    # hacemos el intercambio de filas
+    matriz_copia[columna], matriz_copia[fila_del_pivote] = matriz_copia[fila_del_pivote], matriz_copia[columna]
+    vector_copia[columna], vector_copia[fila_del_pivote] = vector_copia[fila_del_pivote], vector_copia[columna]
+
+    # tenemos que hacer ceros abajo para diagonalizar
+    for fila_de_abajo in range(columna + 1, cantidad_de_ecuaciones):
+        multiplicador = matriz_copia[fila_de_abajo][columna] / matriz_copia[columna][columna]
+        for columna_actual in range(columna, cantidad_de_ecuaciones):
+            matriz_copia[fila_de_abajo][columna_actual] = matriz_copia[fila_de_abajo][columna_actual] - multiplicador * matriz_copia[columna][columna_actual]
+        vector_copia[fila_de_abajo] = vector_copia[fila_de_abajo] - multiplicador * vector_copia[columna]
+
+# despejamos desde la última incógnita hacia arriba
+solucion = [0, 0, 0, 0]
+
+for fila_actual in range(cantidad_de_ecuaciones - 1, -1, -1):
+    suma = 0
+    for columna_actual in range(fila_actual + 1, cantidad_de_ecuaciones):
+        suma = suma + matriz_copia[fila_actual][columna_actual] * solucion[columna_actual]
+    solucion[fila_actual] = (vector_copia[fila_actual] - suma) / matriz_copia[fila_actual][fila_actual]
+
+a3 = solucion[0]
+a2 = solucion[1]
+a1 = solucion[2]
+a0 = solucion[3]
+
+print("P2.1 - Coeficientes de P3(t):")
+print(f"  a3 = {a3:.4f}")
+print(f"  a2 = {a2:.4f}")
+print(f"  a1 = {a1:.4f}")
+print(f"  a0 = {a0:.4f}")
+
+# reemplazamos los coeficientes en cada nodo y debería dar el caudal original de manera exacta
+print("Verificación (P3 en cada nodo vs Q real):")
+for i in range(len(nodos_t)):
+    t = nodos_t[i]
+    P3_en_t = a3 * t**3 + a2 * t**2 + a1 * t + a0
+    print(f"  t = {t:.0f}: P3 = {P3_en_t:.4f}  |  Q real = {nodos_Q[i]:.4f}")
