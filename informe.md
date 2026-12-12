@@ -314,11 +314,11 @@ Mi opinión es que los volúmenes proporcionados por los métodos de Simpson son
 ## Conclusiones
 **Sobre los resultados:**
 
-- **P1:** con Newton de grado 4 reconstruimos $P(48) \approx 82.91$ mm, contra 82.4 mm reales (error relativo de 0.62 %). La fórmula del error acertó la magnitud (0.50 vs 0.51 mm), pero no el signo, porque la lluvia no es una función suave: cae a ratos.
-- **P2:** Vandermonde y Lagrange entregaron el mismo polinomio, lo que confirma que el interpolante es único. El peak del Maule fue cerca del **24 de junio a las 10:36 GMT** con unos **5764 m³/s** (grado 3), y con grado 2 dio 09:11 GMT y 5651 m³/s. Ambos son interpolación.
-- **P3:** la lluvia fue más intensa en $t = 78$ h (4.5 mm/h con $h = 3$ h, unos 1.04 millones de m³/h sobre Talca). Con $h = 1$ h bajó a 3.6 mm/h: un $h$ más chico representa mejor la intensidad en ese instante. $Q'$ cambia de signo entre $t = 2$ y $t = 3$, lo que coincide con el peak de la P2.
-- **P4:** las cuatro reglas dieron entre 2652 y 2666 Mm³. Las dos Simpson casi coinciden (≈ 2666 Mm³). El exceso por el temporal (≈ 2388 Mm³) equivale a más de **1.5 veces el embalse Colbún**.
-- **P5:** sobre Talca cayeron unos 36.1 millones de m³, como 14 458 piscinas olímpicas. El error de $P(48)$ solo traspasa 0.51 mm de un día al otro, sin cambiar el total.
+- **P1:** con Newton de orden 4, reconstruimos $P(48) \approx 82.91$ mm; el valor real era 82.4 mm, lo que representa un error relativo del 0.62 %. La fórmula del error fue correcta en cuanto a la magnitud (0,50 mm frente a 0,51 mm), pero no en el signo, ya que la lluvia no es una función continua: se produce de manera intermitente.
+- **P2:** El hecho de que Vandermonde y Lagrange proporcionaran el mismo polinomio confirma la unicidad del interpolante. El pico del Maule fue aproximadamente a las **10:36 GMT del 24 de junio** con **5764 m³/s** (grado 3), y a las **09:11 GMT** con **5651 m³/s** (grado 2). Los dos son interpolación.
+- **P3:** La precipitación fue más fuerte a las 78 horas (4.5 mm/h con h = 3 h, aproximadamente 1.04 millones de m³/h en Talca). Con un valor de h igual a 1, la intensidad en ese momento fue de 3.6 mm/h; un h más pequeño representa de mejor manera la intensidad en ese momento. $Q'$ tiene un cambio de signo entre $t=2$ y $t=3$, que es el mismo periodo en el que se produce el máximo de la P2.
+- **P4:** Las cuatro reglas establecieron entre 2652 y 2666 Mm³. Las dos Simpson son casi iguales (≈ 2666 Mm³). El sobrante por el temporal (≈ 2388 Mm³) es mayor que **1.5 veces la capacidad del embalse Colbún**.
+- **P5:** Cayeron sobre Talca aproximadamente 36.1 millones de m³, lo que equivale a unas 14 458 albercas olímpicas. El error de $P(48)$ solo se transmite de un día al siguiente en 0.51 mm, sin cambiar el total.
 
 **Sobre los métodos:**
 
