@@ -20,16 +20,78 @@ _(pendiente)_
 ## Pregunta 1 — Recuperar el dato perdido (Interpolación de Newton)
 
 ### 1.1 Tabla de diferencias divididas
-_(pendiente)_
+Nodos: $S = \{39, 42, 45, 51, 54\}$. No son equiespaciados porque falta t = 48 (de 45 a 51 hay 6 h).
+
+Fórmulas usadas:
+$$f[x_k, x_{k+1}] = \frac{P(x_{k+1}) - P(x_k)}{x_{k+1} - x_k} \qquad f[x_k, \dots, x_{k+i}] = \frac{f[x_{k+1}, \dots, x_{k+i}] - f[x_k, \dots, x_{k+i-1}]}{x_{k+i} - x_k}$$
+
+| k | $t_k$ [h] | $P(t_k)$ [mm] | Orden 1 | Orden 2 | Orden 3 | Orden 4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 39 | 74.4000 | 0.9000 | -0.0778 | 0.0213 | -0.0024 |
+| 1 | 42 | 77.1000 | 0.4333 | 0.1778 | -0.0145 | |
+| 2 | 45 | 78.4000 | 2.0333 | 0.0037 | | |
+| 3 | 51 | 90.6000 | 2.0667 | | | |
+| 4 | 54 | 96.8000 | | | | |
+
+Cada fila k parte en el nodo $t_k$. Por ejemplo, la fila 1 tiene $f[42,45]$, $f[42,45,51]$ y $f[42,45,51,54]$.
+
+Ejemplos de reemplazo:
+- Orden 1: $f[45, 51] = \frac{90.6 - 78.4}{51 - 45} = \frac{12.2}{6} = 2.0333$ mm/h
+- Orden 2: $f[39, 42, 45] = \frac{0.4333 - 0.9000}{45 - 39} = -0.0778$
+- Orden 3: $f[39, \dots, 51] = \frac{0.1778 - (-0.0778)}{51 - 39} = 0.0213$
+- Orden 4: $f[39, \dots, 54] = \frac{-0.0145 - 0.0213}{54 - 39} = -0.0024$
+
+Las de orden 1 son la intensidad media de la lluvia en cada tramo: entre las 45 h y las 54 h llovió más de 2 mm/h, el doble que antes.
 
 ### 1.2 Fórmula de Newton y estimación de P(48)
-_(pendiente)_
+$t = 48$ está a 9 h de $x_0 = 39$ y a 6 h de $x_4 = 54$, así que está más cerca de $x_4$. Por eso usamos la **fórmula regresiva**, con la diagonal de abajo de la tabla:
+
+$$N(t) = P[x_4] + f[x_3,x_4](t-x_4) + f[x_2,x_3,x_4](t-x_4)(t-x_3) + f[x_1,\dots,x_4](t-x_4)(t-x_3)(t-x_2) + f[x_0,\dots,x_4](t-x_4)(t-x_3)(t-x_2)(t-x_1)$$
+
+Reemplazando:
+$$N(48) = 96.8 + 2.0667(-6) + 0.0037(-6)(-3) + (-0.0145)(-6)(-3)(3) + (-0.0024)(-6)(-3)(3)(6)$$
+$$N(48) = 96.8000 - 12.4000 + 0.0667 - 0.7833 - 0.7733 = \mathbf{82.9100 \text{ mm}}$$
+
+(Los términos se calcularon con los coeficientes sin redondear.)
+
+**¿Cambia con la fórmula progresiva?** No. Con la diagonal de arriba:
+$$N(48) = 74.4000 + 8.1000 - 4.2000 + 3.4500 + 1.1600 = 82.9100 \text{ mm}$$
+
+Da lo mismo porque por 5 puntos distintos pasa un **único** polinomio de grado ≤ 4: progresiva y regresiva son dos formas de escribirlo. La diferencia es que en la regresiva los términos corrigen menos (parte en 96.8 y ajusta), mientras que en la progresiva se mueven más. Por eso, si se cortara la fórmula antes, la regresiva aproximaría mejor.
+
+**Interpretación:** a las 00:00 del 24 de junio se habrían acumulado aproximadamente 82.91 mm de lluvia.
 
 ### 1.3 Error estimado con el nodo t = 57
-_(pendiente)_
+Agregamos $(57, 102.2)$. En Newton solo se agrega una diagonal nueva:
+
+| Orden | Nuevo valor |
+| --- | --- |
+| 1 | $f[54, 57] = 1.8000$ |
+| 2 | $f[51, 54, 57] = -0.0444$ |
+| 3 | $f[45, \dots, 57] = -0.0040$ |
+| 4 | $f[42, \dots, 57] = 0.0007$ |
+| 5 | $f[39, \dots, 57] = 0.000171$ |
+
+$$E(48) \approx f[x_0,\dots,x_5](48-39)(48-42)(48-45)(48-51)(48-54) = 0.000171 \cdot (9)(6)(3)(-3)(-6) = 0.000171 \cdot 2916 = \mathbf{0.5000 \text{ mm}}$$
+
+**Interpretación:** según esta estimación, el valor real estaría unos 0.5 mm **por encima** de 82.91 mm, o sea, cerca de 83.41 mm.
+
 
 ### 1.4 Error real y análisis
-_(pendiente)_
+Valor real recuperado: $P(48) = 82.4$ mm.
+
+| | Valor |
+| --- | --- |
+| Error real (real − estimado) | $82.4 - 82.91 = -0.5100$ mm |
+| Error absoluto | $\lvert -0.5100 \rvert = 0.5100$ mm |
+| Error relativo | $\frac{0.5100}{82.4} = 0.0062$ (0.62 %) |
+| Error estimado (P1.3) | $+0.5000$ mm |
+
+**Magnitud:** casi igual (0.50 vs 0.51 mm). La fórmula del error acertó el tamaño, y un 0.62 % es un error chico.
+
+**Signo:** opuesto. La estimación decía que el real estaba por encima, pero está por debajo: el polinomio **sobreestimó** la lluvia.
+
+**¿Qué hipótesis no se cumple?** La fórmula del error supone que P(t) es suave, con 5 derivadas continuas, y que la derivada quinta se porta parecido en todo el intervalo. La lluvia no es así: cae a ratos (chubascos, pausas, cambios bruscos de intensidad), entonces el nodo t = 57 no representa lo que pasó cerca de t = 48. Además, los datos vienen de un modelo (ERA5) y están redondeados a 0.1 mm.
 
 ---
 
