@@ -79,7 +79,7 @@ Para relacionar esto con el peak de la pregunta 2 _(pendiente)_
 
 ---
 
-## Pregunta 4 — Volumen evacuado por el Maule (Newton-Cotes por tramos)
+## Pregunta 4 — Volumen evacuado por el Maule (Newton-Cotes por tramos) _No se uso IA en este apartado_
 El volumen de agua que paso por el rio desde el 22 de junio hasta el 4 de julio es la integral del caudal en esos 12 dias (13 nodos, 0 - 12)
 V = $\int Q(t) dt$ con h = 1 dia = 86400 s
 ### 4.1 Trapecio
@@ -159,3 +159,4 @@ _(pendiente)_
 - Enunciado del Laboratorio 4 «Sistema frontal de junio 2023 en el Maule», Computación Numérica (INF-321), UCM, diciembre de 2026.
 - Material de clases: Interpolación polinomial (Lagrange, Newton y Hermite).
 - Datos: ERA5 y GloFAS vía Open-Meteo; superficie de Talca (BCN); capacidad de Colbún (DGA).
+- Fuentes Bibliograficas: Stewart, J. (2011). Single variable calculus: Early Transcendentals. Cengage Learning.
