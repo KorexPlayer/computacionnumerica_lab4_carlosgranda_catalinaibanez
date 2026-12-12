@@ -59,7 +59,7 @@ computacionnumerica_lab4_carlosgranda_catalinaibanez/
 | P5 — Lluvia total en Talca | 36 145 600 m³ ≈ 14 458 piscinas olímpicas |
 
 ## Herramientas de IA utilizadas
-- Claude Opus 5.5 (Anthropic): apoyo paso a paso para organizar el repositorio, escribir el código y explicar los métodos.
+- Claude Opus 5.5 (Anthropic): guía paso a paso para la Pregunta 1 (diferencias divididas y Newton) y la Pregunta 2 (Vandermonde, Lagrange y peak) y organización del repositorio con ramas.
 - Gemini Hydrogen 4 (Google): apoyo paso a paso para organizar el repositorio, escribir el código y explicar los métodos
 
 El detalle de cada prompt está en [informe.md](informe.md).
