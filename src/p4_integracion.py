@@ -82,12 +82,13 @@ def acumulado_mm3(valores_m3):
         acum.append(suma)
     return acum
 
+
 def graficar_acumulado_por_bloques(
     proceso_trap,
     proceso_s13,
     proceso_s38,
     proceso_nc,
-    ruta_salida,
+    ruta_salida
 ):
     """
     Recibe las listas 'proceso' (en m^3) devueltas por las 4 funciones de
@@ -114,7 +115,7 @@ def graficar_acumulado_por_bloques(
 
     plt.tight_layout()
     plt.savefig(ruta_salida, dpi=150)
-    plt.close()
+    plt.close(fig)
 
 
 def graficar_comparacion_totales(
@@ -124,16 +125,18 @@ def graficar_comparacion_totales(
     total_nc_m3,
     volumen_base_mm3,
     capacidad_colbun_mm3,
-    ruta_salida,
+    ruta_salida_totales,
+    ruta_salida_colbun
 ):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
-
     totales_mm3 = [
         total_trap_m3,
-        total_s13_m3,
-        total_s38_m3,
-        total_nc_m3,
+        total_s13_m3 ,
+        total_s38_m3 ,
+        total_nc_m3
     ]
+
+    # Imagen 1: Comparacion de las 4 reglas
+    fig1, ax1 = plt.subplots(figsize=(7.5, 4.5))
     metodos = ["Trapecio", "Simpson 1/3", "Simpson 3/8", "Newton-Cotes n=4"]
     barras1 = ax1.bar(metodos, totales_mm3, color=["#8D99AE", "#2A9D8F", "#264653", "#E9C46A"], width=0.55)
     for b, v in zip(barras1, totales_mm3):
@@ -143,6 +146,12 @@ def graficar_comparacion_totales(
     ax1.set_ylim(2500, max(totales_mm3) * 1.04)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
 
+    plt.tight_layout()
+    plt.savefig(ruta_salida_totales, dpi=150)
+    plt.close(fig1)
+
+    # Imagen 2: Exceso sobre caudal base vs Embalse Colbun
+    fig2, ax2 = plt.subplots(figsize=(7.5, 4.5))
     exceso_mm3 = totales_mm3[1] - volumen_base_mm3
     etiquetas2 = ["Exceso temporal\n(Simpson 1/3 - Base)", "Capacidad\nEmbalse Colbún"]
     valores2 = [exceso_mm3, capacidad_colbun_mm3]
@@ -156,8 +165,8 @@ def graficar_comparacion_totales(
     ax2.grid(axis="y", linestyle="--", alpha=0.4)
 
     plt.tight_layout()
-    plt.savefig(ruta_salida, dpi=150)
-    plt.close()
+    plt.savefig(ruta_salida_colbun, dpi=150)
+    plt.close(fig2)
 ###############################################
 
 ##Franja de ejecucion principal
@@ -221,9 +230,10 @@ Porcentaje de Colbun:        {porcentaje_colbun:.4f} %
         v_simpson_1_3,
         v_simpson_3_8,
         v_newton_cotes,
-        volumen_base_mm3=v_base_Mm3,
-        capacidad_colbun_mm3=capacidad_colbun,
-        ruta_salida=os.path.join(base_results, "p4_comparacion_colbun.png")
+        volumen_base_mm3=(268.15 * 12.0 * h_seg) / 1e6,
+        capacidad_colbun_mm3=1544.0,
+        ruta_salida_totales=os.path.join(base_results, "p4_comparacion_totales.png"),
+        ruta_salida_colbun=os.path.join(base_results, "p4_comparacion_colbun.png")
     )
     print("\nGráficos de P4 guardados en results/.")
 ###############################################
