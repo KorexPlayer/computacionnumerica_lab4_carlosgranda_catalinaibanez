@@ -168,6 +168,10 @@ print(f"  Raíz con sentido físico: t* = {t_peak:.4f} días")
 print(f"  P3''(t*) = {segunda_derivada:.4f} (negativo = es un máximo)")
 print(f"  Caudal máximo: P3(t*) = {caudal_maximo:.4f} m³/s")
 
+# Comprobación que la hcaemos reemplazando la t en la derivada y tiene que dar casi casi un 0
+derivada_en_el_peak = coef_A * t_peak**2 + coef_B * t_peak + coef_C
+print(f"  Comprobación: P3'(t*) = {derivada_en_el_peak:.2e} (tiene que dar casi 0)")
+
 # Pasamos t* a fecha y hora
 dias_completos = int(t_peak)
 horas_con_decimales = (t_peak - dias_completos) * 24
