@@ -203,6 +203,8 @@ Usando la formula centrada interior = $f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}$
 | --- | --- | --- | --- | --- | --- |
 |  P'(t) [mm/h]  | 3.7000 | 2.7167 | 2.4833 | 1.9333 | 4.5000 |
 
+![Tabla de P'(t)](results/p3_intensidad_lluvia.png)
+
 El momento en que la lluvia fue mas intensa fue en la hora 78, es decir, t = 78 h, con 4.5000$\frac{mm}{h}$.
 ### 3.2 P′(78) con h = 1 h
 Usando la misma formula anterior pero con h = 1, nos entrega que P'(78) = $\frac{148.7 - 141.5}{2(1)}$ = 3.6000$\frac{mm}{h}$, lo cual podemos comparar con h = 3, el cual es de 4.5000$\frac{mm}{h}$.
@@ -219,13 +221,15 @@ Para hacer la conversion tenemos que la comuna de Talca mide alrededor
 |---|---|---|---|---|---|---|---|
 | Q'(t)[($m^3$/s)/día] | 2204.3900 | 884.2250 | -975.4700 | -1398.2450 | -775.1500 | -377.9350 | -261.3600 |
 
+![Tabla de Q'(t)](results/p3_tasa_caudal.png)
+
 El dia que mas rapido subio fue el dia t = 1, que subio 2204.3900 ($m^3$/s)/dia, mientras que el dia que mas rapido bajo fue en t = 4 con -1398.2450 (m^3/s)/dia.
 Los dias donde Q' cambio de signo se encuentran entre El dia 2 y 3.
 Para relacionar esto con el peak de la pregunta 2 _(pendiente)_
 
 ---
 
-## Pregunta 4 — Volumen evacuado por el Maule (Newton-Cotes por tramos) _No se uso IA en este apartado_
+## Pregunta 4 — Volumen evacuado por el Maule (Newton-Cotes por tramos)
 El volumen de agua que paso por el rio desde el 22 de junio hasta el 4 de julio es la integral del caudal en esos 12 dias (13 nodos, 0 - 12)
 V = $\int Q(t) dt$ con h = 1 dia = 86400 s
 ### 4.1 Trapecio
@@ -260,6 +264,8 @@ Por ultimo para hacer la comparacion dividiremos $\frac{exceso}{capacidad \space
 |Exceso (Simpson 1/3)| 2388.1113 $Mm^3$ |
 |Porcentaje de Colbún| 154.6704 % |
 
+![Volumen Acumulado](/results/p4_comparacion_colbun.png)
+
 Con esto podemos ver entonces como el exceso de con Colbun es de mas de 1.5 veces la capacidad total de Colbún
 
 ---
@@ -270,6 +276,7 @@ Como hemos sabido anteriormente en la Pregunta 3 usaremos la superficie de Talca
 $$155.8000 \cdot 0.001 \cdot 232 \cdot 10^6$$
 Este nos entrega que el volumen total en $m^3$ es de 36145600.0000 $m^3$, si quisieramos compararlo con piscinas olimpicas esto nos daria un total de 14458.2400 piscinas (con piscinas olimpicas de 2500 $m^3$).
 
+![Volumen total y piscinas olimpicas](results/p5_lluvia_acumulada.png)
 
 ### 5.2 Lluvia del 23 y 24 de junio
 Ya habiendo estimado anteriormente P(48) en la pregunta 1, ahora lo usaremos junto a un valor real que se nos es entregado (P(48) = 82.4 mm) para asi obtener un valor con respecto a la lluvia de los dias 23 de junio y 24 de junio, para ello con P(48) estimado lo que hacemos es que para calcular la cantidad de lluvia en los dias 23 y 24 respectivamente hacemos una diferencia desde las 00:00 de cada dia es decir, 00:00 del 23 a 00:00 del 24 eso nos da la lluvia estimada del dia 23, luego desde las 00:00 del 24 a las 00:00 del 25 nos entrega la lluvia estimada del 24, haremos esto con el estimado y con el real, y luego restamos la cantidad del dia real con el estimado tal que queda de la siguiente manera:
@@ -283,6 +290,8 @@ Ya habiendo estimado anteriormente P(48) en la pregunta 1, ahora lo usaremos jun
 - Cambio (real - estimado):
     - 23 de junio: 27.8000 mm - 28.3100 mm = -0.5100 mm
     - 24 de junio: 32.4000 mm - 31.8900 mm = 0.5100 mm
+
+![23 junio y 24 junio P(48) real vs estimado](results/p5_lluvia_diaria.png)
 
 Como podemos ver esto nos deja con una diferencia de signos con respecto al dia principalmente, mientras que el 23 de junio la diferencia es que habria caido -0.5100 mm de agua mientras que en el dia 24 de junio hubiera caido +0.5100 mm en ese dia.
 
@@ -337,8 +346,13 @@ Considero que son mas confiables los volumenes entregados por los metodos de Sim
 | 9 | P1 y P2 | Claude Opus 5.5 | "para hacer la verificación con numpy exactamente como se hace y que valores tengo que tomar?" | Uso de np.polyfit/np.polyval en P1 y np.linalg.solve en P2, usando nuestros mismos nodos y matriz | En P1 NumPy dio P(48) = 82.9100 mm, igual que Newton (diferencia ≈ 10⁻¹¹). En P2 los coeficientes coincidieron con nuestro Gauss (diferencia ≈ 10⁻¹²) |
 | 10 | P2.3 y P2.4 | Claude Opus 5.5 | "puedes revisarme si la formula cuadratica está bien y también, para revisar los maximos puedo tomar las raices que ya tenia dentro de los datos y otro cosa como algo asi de seundo maximo" | Revisión de la fórmula cuadrática aplicada a P₃'(t), criterio de elegir la raíz dentro de [0, 3] y uso de la segunda derivada para confirmar el máximo | Evalué P₃' en la raíz y obtuve ≈ 0. P₃''(2.4419) = -3185.02 < 0 confirma máximo, y en la otra raíz P₃'' > 0 (mínimo) |
 | 11 | P1 y P2 (results) | Claude Opus 5.5 | "quiero mostrar los graficos pero que se guarden en ese apartado chiquito que tenemos de results, como hago que viaje para alla" | Uso de plt.savefig con la ruta results/ para guardar los gráficos de P1 y P2, y la opción de rutas con os | Corrí los scripts desde la raíz y revisé que p1_interpolacion_newton.png y p2_peak_crecida.png aparecieran en results/ y se vieran en el informe |
+| 12 | P3 (results) | Gemini Hydrogen 4 | Escribe un script en Python con csv, os y matplotlib.pyplot que lea ../results/p3_intensidad_lluvia.csv (t_h, P_prima_mm_h) y ../results/p3_tasa_caudal.csv (t_dias, Q_prima_m3s_dia). Genera y guarda en ../results/ dos gráficos: (1) p3_intensidad_lluvia.png con barras de P'(t) para h = 3 h, destacando el máximo en t = 78 h y agregando el punto comparativo P'(78) = 3.6000 mm/h con h = 1 h; (2) p3_tasa_caudal.png con barras de Q'(t) coloreando valores positivos y negativos, una línea horizontal en 0 y una línea vertical punteada en t = 2.5 señalando el cambio de signo. | El script para crear los graficos | Despues de ejecutados revise que los datos fueran correctos con respecto a lo entregado por terminal.|
+| 13 | P5 (results) | Gemini Hydrogen 4 | Escribe un script en Python con csv, os y matplotlib.pyplot que lea ../data/lluvia_talca.csv (ignorando filas vacías) y guarde en ../results/p5_lluvia_talca.png una figura de dos paneles: a la izquierda, la curva de lluvia acumulada P(t) destacando P(48) estimado (82.9100 mm) frente a P(48) real (82.4000 mm); a la derecha, un gráfico de barras agrupadas comparando la lluvia diaria del 23 y 24 de junio calculada con ambos valores de P(48), etiquetando cada barra con 4 decimales. | El script para crear los graficos | Despues de ejecutados revise que los datos fueran correctos con respecto a lo entregado por terminal.|
+| 14 | P4 (results) | Gemini Hydrogen 4 | Escribe un script en Python con os y matplotlib.pyplot que importe cargar_caudal, trapecio_tramos, simpson_1_3_bloques, simpson_3_8_bloques y newton_cotes desde p4_integracion. Cada función retorna (total, proceso) en m^3. Crea una función acumulado_mm3(valores_m3) en Python puro que convierta cada elemento a Mm^3 dividiendo por 1e6 y devuelva la suma acumulada. Luego, grafica en ../results/p4_volumen_acumulado.png las curvas acumuladas por bloque para las 4 reglas usando las listas proceso, y en ../results/p4_comparacion_colbun.png una figura de 2 paneles comparando los 4 totales en Mm^3 y el exceso de Simpson 1/3 sobre el caudal base (278.0179 Mm^3) frente a la capacidad del embalse Colbún (1544 Mm^3). | El script para crear los graficos | Despues de ejecutados revise que los datos fueran correctos con respecto a lo entregado por terminal.|
+| 15 | P3, P4 y P5 | Gemini Hydrogen 4 | "Entregame la manera de verificar los resultados de P3, P4 y P5 usando numpy." | Los Scripts para cada uno, metidos en funciones en cada script | Verificamos que los resultados sean parecidos o iguales que con los calculos realizados |
 
 **Error de la IA detectado:** el README que propuso la IA tenía mal el nombre del archivo `lluvia_talca_horaria_Extra.csv` (lo escribió con minúscula). Lo detectamos porque el código de P3 lo usa con E mayúscula, y lo corregimos.
+A su vez en la creacion de las graficas para los scripts p3, p4 y p5, colocaba comas que sobran en las llamadas a las funciones, estas fueron removidas para evitar cualquier error.
 
 ## Fuentes
 - Enunciado del Laboratorio 4 «Sistema frontal de junio 2023 en el Maule», Computación Numérica (INF-321), UCM, diciembre de 2026.
