@@ -225,7 +225,7 @@ Para hacer la conversion tenemos que la comuna de Talca mide alrededor
 
 El dia que mas rapido subio fue el dia t = 1, que subio 2204.3900 ($m^3$/s)/dia, mientras que el dia que mas rapido bajo fue en t = 4 con -1398.2450 (m^3/s)/dia.
 Los dias donde Q' cambio de signo se encuentran entre El dia 2 y 3.
-Para relacionar esto con el peak de la pregunta 2 _(pendiente)_
+La manera en que podemos relacionar esto con lo sucedido en el peak de la pregunta 2, es que como vimos en el grafico de este mismo, el cambio creciente ocurre despues de la lectura del dia 2, es decir, se toma el valor del dia, y luego en la mañana llega al vertice cambiando de manera decreciente, lo cual explica porque en nuestro grafico el cambio de signos ocurre entre el dia 2 y 3.
 
 ---
 
