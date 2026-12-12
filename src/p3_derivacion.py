@@ -229,12 +229,12 @@ def main():
         t_horas,
         p_prima,
         dp78_h1,
-        os.path.join(base_results, "p3_intensidad_lluvia.png"),
+        os.path.join(base_results, "p3_intensidad_lluvia.png")
     )
     graficar_tasa_caudal(
         t_dias,
         q_prima,
-        os.path.join(base_results, "p3_tasa_caudal.png"),
+        os.path.join(base_results, "p3_tasa_caudal.png")
     )
     print("\nGráficos de P3 guardados en results/.")
 ###############################################
