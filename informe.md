@@ -205,9 +205,9 @@ Usando la formula centrada interior = $f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}$
 
 ![Tabla de P'(t)](results/p3_intensidad_lluvia.png)
 
-El momento en que la lluvia fue mas intensa fue en la hora 78, es decir, t = 78 h, con 4.5000$\frac{mm}{h}$.
+El momento en que la lluvia fue mas intensa fue en la hora 78, es decir, t = 78 h, con 4.5000 $\frac{mm}{h}$.
 ### 3.2 P′(78) con h = 1 h
-Usando la misma formula anterior pero con h = 1, nos entrega que P'(78) = $\frac{148.7 - 141.5}{2(1)}$ = 3.6000$\frac{mm}{h}$, lo cual podemos comparar con h = 3, el cual es de 4.5000$\frac{mm}{h}$.
+Usando la misma formula anterior pero con h = 1, nos entrega que P'(78) = $\frac{148.7 - 141.5}{2(1)}$ = 3.6000 $\frac{mm}{h}$, lo cual podemos comparar con h = 3, el cual es de 4.5000 $\frac{mm}{h}$.
 
 Con esto sabido podemos decir que representa de mejor manera el paso de 1 h, esto debido a varios aspectos, primero, pensando en que, en la formula centrada interior el error de truncamiento es $O(h^2)$ lo que significa que teniendo 3 h tendria un error teorico de 9, a lo cual pasamos de eso a un error teorico de 1 gracias al paso de 1 h, tambien porque estamos hablando de un intervalo que va de 3 en 3 horas, lo que hace que varie el promedio de ese tramo porque se infla el resultado entre tramos, en cambio con 1 hora ocurre alrededor del tiempo, lo que nos da algo mas conciso.
 
@@ -254,6 +254,10 @@ Usando la Regla de Newton-Cotes con n = 4 tenemos la siguiente formula, $\frac{2
 Con h = 86400 s, haremos un paso de ejemplo:
 $$\frac{2 \cdot 86400}{45} \cdot [7\cdot 1072.99 + 32\cdot 3442.50 + 12\cdot 5481.77 + 32\cdot 5210.95 + 7\cdot 3530.83] = 1,439,686,579 m^3$$
 Con esto entonces iremos realizando la suma de cada resultado teniendo de esta manera 3 bloques de 4 tramos, a lo que el resultado final fue de 2659.9633 $Mm^3$.
+
+#### Grafico de todos los metodos
+
+![Grafico de todos los metodos](results/p4_volumen_acumulado.png)
 
 ### 4.5 Exceso comparado con Colbún
 Para responder esta pregunta tenemos los siguientes datos, volumen caudal del rio sin temporal = 268.15 $m^3$/s, t = 12 dias, dia = 86400 s, capacidad de embalse colbun = 1544 $Mm^3$, con estos datos realizaremos los siguientes calculos, el volumen base = $\frac{268.15 \cdot (12 \cdot 86400)} {10^6}$, luego el exceso que es la resta del volumen con (simpson $\frac{1}{3}$ - volumen base).
@@ -303,7 +307,7 @@ Pensando en la siguiente Formula tenemos que:
   Como la intensidad de lluvia es la derivada de la lluvia acumulada ($i(t) = P'(t)$), el Teorema Fundamental del Cálculo garantiza que integrar la tasa $i(t)$ entre $0$ y $96\text{ h}$ devuelve la variación neta acumulada $P(96) - P(0)$. Esto une ambas preguntas como operaciones inversas: en la **Pregunta 3** se derivó numéricamente la lluvia acumulada $P(t)$ para obtener su tasa instantánea $i(t)$, mientras que en la **Pregunta 4** se integró numéricamente una tasa de flujo $Q(t)$ para recuperar el volumen total acumulado.
 
 ### 5.4 ¿Qué volumen es más confiable?
-Considero que son mas confiables los volumenes entregados por los metodos de Simpson esto ya que ambos se parecen mas que lo que entregan el Trapecio o Boole pensando en que aunque El Trapecio tenga menor orden teorico ($O(h^2)$) subestima el area por debajo, mientras que Boole ($O(h^6)$) necesita de una curva muy suave para que sea precisa, y como la Tabla 2 entrega promedios diarios, Simpson $O(h^4)$ equilibra de mejor manera la precision numerica con los datos que tiene.
+Considero que son mas confiables los volumenes entregados por los metodos de Simpson esto ya que ambos se parecen mas que lo que entregan el Trapecio o Boole pensando en que aunque El Trapecio tenga menor orden teorico ( $O(h^2)$ ) subestima el area por debajo, mientras que Boole ( $O(h^6)$ ) necesita de una curva muy suave para que sea precisa, y como la Tabla 2 entrega promedios diarios, Simpson $O(h^4)$ equilibra de mejor manera la precision numerica con los datos que tiene.
 
 ---
 
