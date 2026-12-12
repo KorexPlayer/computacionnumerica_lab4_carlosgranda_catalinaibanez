@@ -2,6 +2,7 @@
 # tenemos que recuperar los datos perdidos
 
 import csv
+import matplotlib.pyplot as plt
 
 # 1. Leemos la tabla del csv
 tiempos_horas = []
@@ -209,4 +210,128 @@ with open("results/p1_tabla_diferencias_divididas.csv", "w", newline="") as arch
                 filita.append("")
         escritor.writerow(filita)
 
-print("Tabla guardada en results/p1_tabla_diferencias_divididas.csv")
+print("Tabla guardada en results/p1_tabla_diferencias_divididas.csv")# 12. Gráfico de la interpolación de Newton
+# Datos reales que vamos a mostrar (de las 30 h a las 66 h)
+horas_para_mostrar = []
+lluvia_para_mostrar = []
+
+for i in range(len(tiempos_horas)):
+    if tiempos_horas[i] >= 30 and tiempos_horas[i] <= 66:
+        horas_para_mostrar.append(tiempos_horas[i])
+        lluvia_para_mostrar.append(lluvia_acumulada_mm[i])
+
+# Puntitos de la curva de Newton entre t = 39 y t = 54 (cada 0.1 horas)
+# Usamos la misma fórmula regresiva de la P1.2, pero con muchos valores de t
+t_curva = []
+P_curva = []
+t_actual = 39
+
+while t_actual <= 54:
+    valor_en_t = (numerito_b0
+                  + numerito_b1 * (t_actual - nodos_t[4])
+                  + numerito_b2 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3])
+                  + numerito_b3 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3]) * (t_actual - nodos_t[2])
+                  + numerito_b4 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3]) * (t_actual - nodos_t[2]) * (t_actual - nodos_t[1]))
+    t_curva.append(t_actual)
+    P_curva.append(valor_en_t)
+    t_actual = t_actual + 0.1
+
+# Dibujamos todo
+plt.figure(figsize=(9, 5))
+plt.plot(horas_para_mostrar, lluvia_para_mostrar, "o", color="gray", label="Lluvia acumulada (Tabla 1)")
+plt.plot(nodos_t, nodos_P, "o", color="tab:blue", markersize=9, label="Nodos usados {39, 42, 45, 51, 54}")
+plt.plot(t_curva, P_curva, color="tab:blue", label="Polinomio de Newton grado 4")
+plt.plot(48, P48_regresiva, "*", color="tab:orange", markersize=15, label=f"P(48) estimado: {P48_regresiva:.2f} mm")
+plt.plot(48, P48_real, "X", color="tab:red", markersize=11, label=f"P(48) real: {P48_real:.2f} mm")
+
+plt.xlabel("t [horas desde el 22 de junio a las 00:00]")
+plt.ylabel("P(t) [mm]")
+plt.title("Reconstrucción del dato perdido P(48) con Newton")
+plt.legend()
+plt.grid(True)
+
+plt.savefig("results/p1_interpolacion_newton.png", dpi=150)
+print("Gráfico guardado en results/p1_interpolacion_newton.png")# 12. Gráfico de la interpolación de Newton
+# Datos reales que vamos a mostrar (de las 30 h a las 66 h)
+horas_para_mostrar = []
+lluvia_para_mostrar = []
+
+for i in range(len(tiempos_horas)):
+    if tiempos_horas[i] >= 30 and tiempos_horas[i] <= 66:
+        horas_para_mostrar.append(tiempos_horas[i])
+        lluvia_para_mostrar.append(lluvia_acumulada_mm[i])
+
+# Puntitos de la curva de Newton entre t = 39 y t = 54 (cada 0.1 horas)
+# Usamos la misma fórmula regresiva de la P1.2, pero con muchos valores de t
+t_curva = []
+P_curva = []
+t_actual = 39
+
+while t_actual <= 54:
+    valor_en_t = (numerito_b0
+                  + numerito_b1 * (t_actual - nodos_t[4])
+                  + numerito_b2 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3])
+                  + numerito_b3 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3]) * (t_actual - nodos_t[2])
+                  + numerito_b4 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3]) * (t_actual - nodos_t[2]) * (t_actual - nodos_t[1]))
+    t_curva.append(t_actual)
+    P_curva.append(valor_en_t)
+    t_actual = t_actual + 0.1
+
+# Dibujamos todo
+plt.figure(figsize=(9, 5))
+plt.plot(horas_para_mostrar, lluvia_para_mostrar, "o", color="gray", label="Lluvia acumulada (Tabla 1)")
+plt.plot(nodos_t, nodos_P, "o", color="tab:blue", markersize=9, label="Nodos usados {39, 42, 45, 51, 54}")
+plt.plot(t_curva, P_curva, color="tab:blue", label="Polinomio de Newton grado 4")
+plt.plot(48, P48_regresiva, "*", color="tab:orange", markersize=15, label=f"P(48) estimado: {P48_regresiva:.2f} mm")
+plt.plot(48, P48_real, "X", color="tab:red", markersize=11, label=f"P(48) real: {P48_real:.2f} mm")
+
+plt.xlabel("t [horas desde el 22 de junio a las 00:00]")
+plt.ylabel("P(t) [mm]")
+plt.title("Reconstrucción del dato perdido P(48) con Newton")
+plt.legend()
+plt.grid(True)
+
+plt.savefig("results/p1_interpolacion_newton.png", dpi=150)
+print("Gráfico guardado en results/p1_interpolacion_newton.png")
+
+# Gráfico de la interpolación de Newton
+# Datos reales que vamos a mostrar de las 30 a las 66
+horas_para_mostrar = []
+lluvia_para_mostrar = []
+
+for i in range(len(tiempos_horas)):
+    if tiempos_horas[i] >= 30 and tiempos_horas[i] <= 66:
+        horas_para_mostrar.append(tiempos_horas[i])
+        lluvia_para_mostrar.append(lluvia_acumulada_mm[i])
+
+# Puntitos de la curva de Newton entre t = 39 y t = 54 es aprox entre cada 0.1 hora
+t_curva = []
+P_curva = []
+t_actual = 39
+
+while t_actual <= 54:
+    valor_en_t = (numerito_b0
+                  + numerito_b1 * (t_actual - nodos_t[4])
+                  + numerito_b2 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3])
+                  + numerito_b3 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3]) * (t_actual - nodos_t[2])
+                  + numerito_b4 * (t_actual - nodos_t[4]) * (t_actual - nodos_t[3]) * (t_actual - nodos_t[2]) * (t_actual - nodos_t[1]))
+    t_curva.append(t_actual)
+    P_curva.append(valor_en_t)
+    t_actual = t_actual + 0.1
+
+# Dibujamos todo
+plt.figure(figsize=(9, 5))
+plt.plot(horas_para_mostrar, lluvia_para_mostrar, "o", color="gray", label="Lluvia acumulada (Tabla 1)")
+plt.plot(nodos_t, nodos_P, "o", color="tab:blue", markersize=9, label="Nodos usados {39, 42, 45, 51, 54}")
+plt.plot(t_curva, P_curva, color="tab:blue", label="Polinomio de Newton grado 4")
+plt.plot(48, P48_regresiva, "*", color="tab:orange", markersize=15, label=f"P(48) estimado: {P48_regresiva:.2f} mm")
+plt.plot(48, P48_real, "X", color="tab:red", markersize=11, label=f"P(48) real: {P48_real:.2f} mm")
+
+plt.xlabel("t [horas desde el 22 de junio a las 00:00]")
+plt.ylabel("P(t) [mm]")
+plt.title("Reconstrucción del dato perdido P(48) con Newton")
+plt.legend()
+plt.grid(True)
+
+plt.savefig("results/p1_interpolacion_newton.png", dpi=150)
+print("Gráfico guardado en results/p1_interpolacion_newton.png")

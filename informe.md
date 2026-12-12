@@ -93,6 +93,8 @@ Valor real recuperado: $P(48) = 82.4$ mm.
 
 **¿Qué hipótesis no se cumple?** La fórmula del error supone que P(t) es suave, con 5 derivadas continuas, y que la derivada quinta se porta parecido en todo el intervalo. La lluvia no es así: cae a ratos (chubascos, pausas, cambios bruscos de intensidad), entonces el nodo t = 57 no representa lo que pasó cerca de t = 48. Además, los datos vienen de un modelo (ERA5) y están redondeados a 0.1 mm.
 
+![Interpolación de Newton](results/p1_interpolacion_newton.png)
+
 ---
 
 ## Pregunta 2 — Peak de la crecida (Vandermonde y Lagrange)
