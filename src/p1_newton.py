@@ -179,3 +179,18 @@ print(f"  nueva orden 3: {nueva_orden_3:.4f}")
 print(f"  nueva orden 4: {nueva_orden_4:.4f}")
 print(f"  numerito b5 (orden 5): {numerito_b5:.6f}")
 print(f"  Error estimado en P(48): {error_estimado:.4f} mm")
+
+# comparamos con el valor real
+P48_real = 82.4
+
+error_real_con_signo = P48_real - P48_regresiva
+error_absoluto = abs(error_real_con_signo)
+error_relativo = error_absoluto / P48_real
+
+print("P1.4 - Comparación con el valor real:")
+print(f"  P(48) real:       {P48_real:.4f} mm")
+print(f"  P(48) estimado:   {P48_regresiva:.4f} mm")
+print(f"  Error real (real - estimado): {error_real_con_signo:.4f} mm")
+print(f"  Error absoluto:   {error_absoluto:.4f} mm")
+print(f"  Error relativo:   {error_relativo:.4f} ({error_relativo * 100:.2f} %)")
+print(f"  Error estimado P1.3: {error_estimado:.4f} mm")
