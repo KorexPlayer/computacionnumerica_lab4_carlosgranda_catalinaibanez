@@ -174,3 +174,48 @@ minutos = int((horas_con_decimales - horas) * 60)
 dia_del_mes = 22 + dias_completos
 
 print(f"  Fecha y hora del peak: {dia_del_mes} de junio a las {horas:02d}:{minutos:02d} (GMT)")
+
+# ahora polinomio de grado 2 por los nodos {1, 2, 3}
+Q1 = nodos_Q[1]
+Q2 = nodos_Q[2]
+Q3 = nodos_Q[3]
+
+# restamos ecuaciones seguidas
+resta_primera = Q2 - Q1
+resta_segunda = Q3 - Q2
+
+c2 = (resta_segunda - resta_primera) / 2
+c1 = resta_primera - 3 * c2
+c0 = Q1 - c2 - c1
+
+print("P2.4 - Polinomio de grado 2 por t = 1, 2, 3:")
+print(f"  c2 = {c2:.4f}")
+print(f"  c1 = {c1:.4f}")
+print(f"  c0 = {c0:.4f}")
+
+# Verificación de 3 nodos
+for t in [1, 2, 3]:
+    P2_en_t = c2 * t**2 + c1 * t + c0
+    print(f"  t = {t}: P2 = {P2_en_t:.4f}  |  Q real = {nodos_Q[t]:.4f}")
+
+t_peak_grado_2 = -c1 / (2 * c2)
+caudal_maximo_grado_2 = c2 * t_peak_grado_2**2 + c1 * t_peak_grado_2 + c0
+
+dias_completos_2 = int(t_peak_grado_2)
+horas_con_decimales_2 = (t_peak_grado_2 - dias_completos_2) * 24
+horas_2 = int(horas_con_decimales_2)
+minutos_2 = int((horas_con_decimales_2 - horas_2) * 60)
+dia_del_mes_2 = 22 + dias_completos_2
+
+print(f"  P2'(t) = {2 * c2:.4f} t + {c1:.4f}")
+print(f"  Peak grado 2: t* = {t_peak_grado_2:.4f} días")
+print(f"  Caudal máximo grado 2: {caudal_maximo_grado_2:.4f} m³/s")
+print(f"  Fecha y hora: {dia_del_mes_2} de junio a las {horas_2:02d}:{minutos_2:02d} (GMT)")
+
+# Comparación de los dos peaks osea sus maximos
+diferencia_en_horas = (t_peak - t_peak_grado_2) * 24
+diferencia_en_caudal = caudal_maximo - caudal_maximo_grado_2
+
+print("Comparación grado 3 vs grado 2:")
+print(f"  Diferencia de tiempo: {diferencia_en_horas:.4f} horas")
+print(f"  Diferencia de caudal: {diferencia_en_caudal:.4f} m³/s")
