@@ -9,11 +9,24 @@ Laboratorio 4, Computación Numérica.
 | Asignatura | Computación Numérica (INF-321) — Ingeniería Civil Informática, UCM |
 | Docente | Juan Manuel Cabezas Contardo |
 | Sección | 2 |
-| Fecha | Talca, _(completar)_ de diciembre de 2026 |
+| Fecha | Talca, 12 de diciembre de 2026 |
 | Repositorio | https://github.com/KorexPlayer/computacionnumerica_lab4_carlosgranda_catalinaibanez |
 
 ## Planteamiento
-_(pendiente)_
+Entre el 22 y el 26 de junio de 2023, un sistema frontal acompañado de un río atmosférico descargó lluvias intensas sobre la zona centro-sur de Chile. En el Maule, el río creció tanto que se evacuó a cerca de 1.800 personas en Constitución. En este laboratorio usamos métodos numéricos para analizar ese evento con dos registros reales:
+
+- **Tabla 1 — Lluvia acumulada en Talca** $P(t)$ [mm], cada 3 h, desde el 22 de junio a las 00:00 ($t = 0$) hasta el 26 de junio ($t = 96$ h). El sensor no registró el dato de $t = 48$ h. Fuente: reanálisis ERA5 (estimación de modelo, no estación DMC).
+- **Tabla 2 — Caudal medio diario del río Maule** cerca de Constitución $Q(t)$ [m³/s], del 15 de junio al 15 de julio, con $t = 0$ el 22 de junio. Fuente: GloFAS, fechas en GMT.
+
+Con estos datos respondemos cinco preguntas:
+
+1. **Interpolación de Newton:** reconstruir el dato perdido $P(48)$ y estimar su error.
+2. **Vandermonde y Lagrange:** encontrar cuándo y cuánto fue el peak de la crecida.
+3. **Diferenciación numérica:** calcular la intensidad de la lluvia $P'(t)$ y la rapidez con que subió y bajó el río $Q'(t)$.
+4. **Integración de Newton-Cotes:** calcular el volumen de agua que evacuó el Maule en 12 días y compararlo con el embalse Colbún.
+5. **Volúmenes llovidos:** calcular el agua que cayó sobre Talca y relacionar derivación e integración.
+
+Todos los métodos están implementados por nosotros en Python (`src/`), trabajamos con 4 decimales y NumPy se usó solo para verificar.
 
 ---
 
@@ -286,14 +299,27 @@ Considero que son mas confiables los volumenes entregados por los metodos de Sim
 ---
 
 ## Conclusiones
-_(pendiente)_
+**Sobre los resultados:**
+
+- **P1:** con Newton de grado 4 reconstruimos $P(48) \approx 82.91$ mm, contra 82.4 mm reales (error relativo de 0.62 %). La fórmula del error acertó la magnitud (0.50 vs 0.51 mm), pero no el signo, porque la lluvia no es una función suave: cae a ratos.
+- **P2:** Vandermonde y Lagrange entregaron el mismo polinomio, lo que confirma que el interpolante es único. El peak del Maule fue cerca del **24 de junio a las 10:36 GMT** con unos **5764 m³/s** (grado 3), y con grado 2 dio 09:11 GMT y 5651 m³/s. Ambos son interpolación.
+- **P3:** la lluvia fue más intensa en $t = 78$ h (4.5 mm/h con $h = 3$ h, unos 1.04 millones de m³/h sobre Talca). Con $h = 1$ h bajó a 3.6 mm/h: un $h$ más chico representa mejor la intensidad en ese instante. $Q'$ cambia de signo entre $t = 2$ y $t = 3$, lo que coincide con el peak de la P2.
+- **P4:** las cuatro reglas dieron entre 2652 y 2666 Mm³. Las dos Simpson casi coinciden (≈ 2666 Mm³). El exceso por el temporal (≈ 2388 Mm³) equivale a más de **1.5 veces el embalse Colbún**.
+- **P5:** sobre Talca cayeron unos 36.1 millones de m³, como 14 458 piscinas olímpicas. El error de $P(48)$ solo traspasa 0.51 mm de un día al otro, sin cambiar el total.
+
+**Sobre los métodos:**
+
+- Cuando exigen las mismas condiciones, los métodos de interpolación dan el mismo polinomio. Elegir uno u otro es cuestión de **comodidad de cálculo**, no de precisión: Newton sirve para agregar nodos (P1.3) y Vandermonde/Lagrange para tener el polinomio explícito y derivarlo (P2).
+- El Teorema Fundamental del Cálculo une todo: derivar la lluvia acumulada da la intensidad (P3), e integrar una tasa da un total acumulado (P4 y P5).
+- La mayor limitación no fue el orden del error de las fórmulas, sino los **datos**: la lluvia viene de un modelo con 0.1 mm de resolución, y el caudal son **promedios diarios**, no mediciones instantáneas. Por eso los resultados son buenas estimaciones del evento, pero no valores exactos.
 
 ## Reproducibilidad
 
 | Cosa | Versión |
 |---|---|
 | Python | 3.12.4 |
-| numpy | _(completar)_ |
+| numpy | 2.3.1 |
+| matplotlib | 3.9.0 |
 | Comando | `pip install -r requirements.txt` y luego cada script de `src/` |
 
 ## Prompts utilizados
