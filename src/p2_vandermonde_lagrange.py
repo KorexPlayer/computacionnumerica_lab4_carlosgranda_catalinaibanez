@@ -99,3 +99,38 @@ for i in range(len(nodos_t)):
     t = nodos_t[i]
     P3_en_t = a3 * t**3 + a2 * t**2 + a1 * t + a0
     print(f"  t = {t:.0f}: P3 = {P3_en_t:.4f}  |  Q real = {nodos_Q[i]:.4f}")
+    
+
+# forma de Lagrange y su respectiva 2.5
+t_evaluar = 2.5
+
+# Calculamos cada polinomio
+polinomios_base = []
+
+for k in range(len(nodos_t)):
+    l_k = 1
+    for i in range(len(nodos_t)):
+        if i != k:
+            l_k = l_k * (t_evaluar - nodos_t[i]) / (nodos_t[k] - nodos_t[i])
+    polinomios_base.append(l_k)
+
+print("P2.2 - Polinomios base de Lagrange en t = 2.5:")
+for k in range(len(polinomios_base)):
+    print(f"  l{k}(2.5) = {polinomios_base[k]:.4f}")
+
+suma_de_los_l = 0
+for l_k in polinomios_base:
+    suma_de_los_l = suma_de_los_l + l_k
+print(f"  Control: suma de los l = {suma_de_los_l:.4f} (siempre tiene que dar 1)")
+
+# sumamos los Qk por 1k
+P3_lagrange = 0
+for k in range(len(nodos_Q)):
+    P3_lagrange = P3_lagrange + nodos_Q[k] * polinomios_base[k]
+
+# hacemos lo mismo pero con vandermonde
+P3_vandermonde = a3 * t_evaluar**3 + a2 * t_evaluar**2 + a1 * t_evaluar + a0
+
+print(f"  P3(2.5) con Lagrange:    {P3_lagrange:.4f} m³/s")
+print(f"  P3(2.5) con Vandermonde: {P3_vandermonde:.4f} m³/s")
+print(f"  Diferencia: {abs(P3_lagrange - P3_vandermonde):.10f} m³/s")
