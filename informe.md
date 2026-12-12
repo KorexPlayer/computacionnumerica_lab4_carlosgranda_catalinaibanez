@@ -59,9 +59,9 @@ Usando la formula centrada interior = $f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}$
 
 El momento en que la lluvia fue mas intensa fue en la hora 78, es decir, t = 78 h, con 4.5000$\frac{mm}{h}$.
 ### 3.2 P′(78) con h = 1 h
-Usando la misma formula anterior pero con h = 1, nos entrega que P'(78) = 3.6000$\frac{mm}{h}$, lo cual podemos comparar con h = 3, el cual es de 4.5000$\frac{mm}{h}$.
+Usando la misma formula anterior pero con h = 1, nos entrega que P'(78) = $\frac{148.7 - 141.5}{2(1)}$ = 3.6000$\frac{mm}{h}$, lo cual podemos comparar con h = 3, el cual es de 4.5000$\frac{mm}{h}$.
 
-Con esto sabido podemos decir que representa de mejor manera el paso de 1 h, esto debido a varios aspectos, primero, pensando en que, en la formula centrada interior el error de truncamiento es $O(h^2)$ lo que significa que teniendo 3 h tendria un error teorico de 9, a lo cual pasamos de eso a un error teorico de 1 gracias al paso de 1 h, tambien porque estamos hablando de un intervalo que va de 3 en 3 horas, lo que hace que varie el promedio de ese tramo porque infla se el resultado entre tramos, en cambio con 1 hora ocurre alrededor del tiempo, lo que nos da algo mas conciso.
+Con esto sabido podemos decir que representa de mejor manera el paso de 1 h, esto debido a varios aspectos, primero, pensando en que, en la formula centrada interior el error de truncamiento es $O(h^2)$ lo que significa que teniendo 3 h tendria un error teorico de 9, a lo cual pasamos de eso a un error teorico de 1 gracias al paso de 1 h, tambien porque estamos hablando de un intervalo que va de 3 en 3 horas, lo que hace que varie el promedio de ese tramo porque se infla el resultado entre tramos, en cambio con 1 hora ocurre alrededor del tiempo, lo que nos da algo mas conciso.
 
 
 ### 3.3 Mayor intensidad en m³/h sobre Talca
@@ -83,42 +83,62 @@ Para relacionar esto con el peak de la pregunta 2 _(pendiente)_
 El volumen de agua que paso por el rio desde el 22 de junio hasta el 4 de julio es la integral del caudal en esos 12 dias (13 nodos, 0 - 12)
 V = $\int Q(t) dt$ con h = 1 dia = 86400 s
 ### 4.1 Trapecio
-Usando la Regla del trapecio tenemos la siguiente formula, $\frac{h}{2} \cdot [f(x_0) + f(x_1)]$, a lo que el resultado fue de 2652.2549 $Mm^3$.
+Usando la Regla del trapecio tenemos la siguiente formula, $\frac{h}{2} \cdot [f(x_0) + f(x_1)]$.
+Con h = 86400 s, haremos un paso de ejemplo:
+$$\frac{86400}{2} \cdot [1072.99 + 3442.50] = 195,069,168m^3$$
+
+Entonces sumaremos este resultado con el siguiente y asi tomando para la Regla del Trapecio 12 tramos, luego tendremos que el resultado final fue de 2652.2549 $Mm^3$.
 ### 4.2 Simpson 1/3
-Usando la Regla de Simpson $\frac{1}{3}$ tenemos la siguiente formula, $\frac{h}{3} \cdot [f(x_0) + 4\cdot f(x_1) + f(x_2)]$, a lo que el resultado fue de 2666.1292 $Mm^3$.
+Usando la Regla de Simpson $\frac{1}{3}$ tenemos la siguiente formula, $\frac{h}{3} \cdot [f(x_0) + 4\cdot f(x_1) + f(x_2)]$.
+Con h = 86400 s, haremos un paso de ejemplo:
+$$\frac{86400}{3} \cdot [1072.99 + 4\cdot 3442.50 + 5481.77] = 585,353,088 m^3$$
+
+Luego seguiremos sumandole el siguiente al resultado actual y asi usando 6 bloques de 2 tramos hasta que quedamos con el siguiente resultado el cual fue de 2666.1292 $Mm^3$.
 ### 4.3 Simpson 3/8
-Usando la Regla de Simpson $\frac{3}{8}$ tenemos la siguiente formula, $\frac{3h}{8} \cdot [f(x_0) + 3\cdot f(x_1) + 3\cdot f(x_2) + f(x_3)]$, a lo que el resultado fue de 2666.2148 $Mm^3$.
+Usando la Regla de Simpson $\frac{3}{8}$ tenemos la siguiente formula, $\frac{3h}{8} \cdot [f(x_0) + 3\cdot f(x_1) + 3\cdot f(x_2) + f(x_3)]$.
+Con h = 86400 s, haremos un paso de ejemplo:
+$$\frac{3 \cdot 86400}{8} \cdot [1072.99 + 3\cdot 3442.50 + 3\cdot 5481.77 + 5210.95] = 1,071,038,700m^3$$
+Seguiremos como en los metodos anteriores sumando cada resultado al anterior, en este caso usaremos 4 bloques de 3 tramos a lo que al final el resultado fue de 2666.2148 $Mm^3$.
 ### 4.4 Newton-Cotes n = 4
-Usando la Regla de Newton-Cotes con n = 4 tenemos la siguiente formula, $\frac{2h}{45} \cdot [7\cdot f(x_0) + 32\cdot f(x_1) + 12\cdot f(x_2) + 32\cdot f(x_3) + 7\cdot f(x_4)]$, a lo que el resultado fue de 2659.9633 $Mm^3$.
+Usando la Regla de Newton-Cotes con n = 4 tenemos la siguiente formula, $\frac{2h}{45} \cdot [7\cdot f(x_0) + 32\cdot f(x_1) + 12\cdot f(x_2) + 32\cdot f(x_3) + 7\cdot f(x_4)]$.
+Con h = 86400 s, haremos un paso de ejemplo:
+$$\frac{2 \cdot 86400}{45} \cdot [7\cdot 1072.99 + 32\cdot 3442.50 + 12\cdot 5481.77 + 32\cdot 5210.95 + 7\cdot 3530.83] = 1,439,686,579 m^3$$
+Con esto entonces iremos realizando la suma de cada resultado teniendo de esta manera 3 bloques de 4 tramos, a lo que el resultado final fue de 2659.9633 $Mm^3$.
 
 ### 4.5 Exceso comparado con Colbún
-Para responder esta pregunta tenemos los siguientes datos, volumen caudal del rio sin temporal = 268.15 $m^3$/s, t = 12 dias, dia = 86400 s, capacidad de embalse colbun = 1.544 $Mm^3$, con estos datos realizaremos los siguientes calculos, el volumen base = $\frac{268.15 \cdot (12 \cdot 86400)} {10^6}$, luego el exceso que es la resta del volumen con (simpson $\frac{1}{3}$ - volumen base).
-Por ultimo para hacer la comparacion dividiremos $\frac{exceso}{capacidad colbun} \cdot 100$, todo esto nos deja los siguientes resultados:
-|Volumen base (sin temporal)| 278.0179 $Mm^3$ |
+Para responder esta pregunta tenemos los siguientes datos, volumen caudal del rio sin temporal = 268.15 $m^3$/s, t = 12 dias, dia = 86400 s, capacidad de embalse colbun = 1544 $Mm^3$, con estos datos realizaremos los siguientes calculos, el volumen base = $\frac{268.15 \cdot (12 \cdot 86400)} {10^6}$, luego el exceso que es la resta del volumen con (simpson $\frac{1}{3}$ - volumen base).
+Por ultimo para hacer la comparacion dividiremos $\frac{exceso}{capacidad \space colbun} \cdot 100$, todo esto nos deja los siguientes resultados:
+| Métrica | Valor |
 |---|---|
+|Volumen base (sin temporal)| 278.0179 $Mm^3$ |
 |Exceso (Simpson 1/3)| 2388.1113 $Mm^3$ |
-|Porcentaje de Colbun| 154.6704 % |
+|Porcentaje de Colbún| 154.6704 % |
+
+Con esto podemos ver entonces como el exceso de con Colbun es de mas de 1.5 veces la capacidad total de Colbún
 
 ---
 
 ## Pregunta 5 — Volúmenes llovidos sobre Talca y análisis crítico
 ### 5.1 Volumen total y piscinas olímpicas
 Como hemos sabido anteriormente en la Pregunta 3 usaremos la superficie de Talca con 232 $Km^2$ a su vez usaremos P(96) el cual la podemos plasmar en una multiplicacion de la siguiente manera:
-$$P(96) \cdot 0.001 \cdot 232 \cdot 10^6$$
+$$155.8000 \cdot 0.001 \cdot 232 \cdot 10^6$$
 Este nos entrega que el volumen total en $m^3$ es de 36145600.0000 $m^3$, si quisieramos compararlo con piscinas olimpicas esto nos daria un total de 14458.2400 piscinas (con piscinas olimpicas de 2500 $m^3$).
 
 
 ### 5.2 Lluvia del 23 y 24 de junio
 Ya habiendo estimado anteriormente P(48) en la pregunta 1, ahora lo usaremos junto a un valor real que se nos es entregado (P(48) = 82.4 mm) para asi obtener un valor con respecto a la lluvia de los dias 23 de junio y 24 de junio, para ello con P(48) estimado lo que hacemos es que para calcular la cantidad de lluvia en los dias 23 y 24 respectivamente hacemos una diferencia desde las 00:00 de cada dia es decir, 00:00 del 23 a 00:00 del 24 eso nos da la lluvia estimada del dia 23, luego desde las 00:00 del 24 a las 00:00 del 25 nos entrega la lluvia estimada del 24, haremos esto con el estimado y con el real, y luego restamos la cantidad del dia real con el estimado tal que queda de la siguiente manera:
+- P(24) = 54.6000 mm y P(72) = 114.8000 mm
+- Con P(48) estimado (82.9100 mm):
+    - 23 de junio: 82.9100 mm - 54.6000 mm = 28.3100 mm
+    - 24 de junio: 114.8000 mm - 82.9100 mm = 31.8900 mm
+- Con P(48) real (82.4000 mm):
+    - 23 de junio: 82.4000 mm - 54.6000 mm = 27.8000 mm
+    - 24 de junio: 114.8000 mm - 82.4000 mm = 32.4000 mm
+- Cambio (real - estimado):
+    - 23 de junio: 27.8000 mm - 28.3100 mm = -0.5100 mm
+    - 24 de junio: 32.4000 mm - 31.8900 mm = 0.5100 mm
 
-Con P(48) estimado (82.9100 mm):
-      23 de junio: 28.3100 mm | 24 de junio: 31.8900 mm
-    Con P(48) real (82.4000 mm):
-      23 de junio: 27.8000 mm | 24 de junio: 32.4000 mm
-    Cambio (real - estimado):
-      23 de junio: -0.5100 mm | 24 de junio: 0.5100 mm
-
-Como podemos ver esto nos deja con una diferencia de signos con respecto al dia principalmente, mientras que el 23 de junio la diferencia es que habria caido -0.5100 mm de agua mientras que en el dia 24 de junio hubiera caido + en ese dia.
+Como podemos ver esto nos deja con una diferencia de signos con respecto al dia principalmente, mientras que el 23 de junio la diferencia es que habria caido -0.5100 mm de agua mientras que en el dia 24 de junio hubiera caido +0.5100 mm en ese dia.
 
 ### 5.3 Relación con el Teorema Fundamental del Cálculo
 Pensando en la siguiente Formula tenemos que:
@@ -128,7 +148,7 @@ Pensando en la siguiente Formula tenemos que:
   Como la intensidad de lluvia es la derivada de la lluvia acumulada ($i(t) = P'(t)$), el Teorema Fundamental del Cálculo garantiza que integrar la tasa $i(t)$ entre $0$ y $96\text{ h}$ devuelve la variación neta acumulada $P(96) - P(0)$. Esto une ambas preguntas como operaciones inversas: en la **Pregunta 3** se derivó numéricamente la lluvia acumulada $P(t)$ para obtener su tasa instantánea $i(t)$, mientras que en la **Pregunta 4** se integró numéricamente una tasa de flujo $Q(t)$ para recuperar el volumen total acumulado.
 
 ### 5.4 ¿Qué volumen es más confiable?
-Considero que son mas confiables los volumenes entregados por los metodos de Simpson esto ya que ambos se parecen mas que lo que entregan el Trapecio o Newton-Cotes pensando en que aunque El trapecio tenga menor orden teorico subestima el area por debajo, mientras que Boole necesita de una curva muy suave para que sea precisa, y como la Tabla 2 entrega promedios diarios, simspon equilibra de mejor manera la precision numerica con los datos que tiene.
+Considero que son mas confiables los volumenes entregados por los metodos de Simpson esto ya que ambos se parecen mas que lo que entregan el Trapecio o Boole pensando en que aunque El Trapecio tenga menor orden teorico ($O(h^2)$) subestima el area por debajo, mientras que Boole ($O(h^6)$) necesita de una curva muy suave para que sea precisa, y como la Tabla 2 entrega promedios diarios, Simpson $O(h^4)$ equilibra de mejor manera la precision numerica con los datos que tiene.
 
 ---
 
