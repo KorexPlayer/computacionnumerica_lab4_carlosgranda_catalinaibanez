@@ -60,7 +60,7 @@ computacionnumerica_lab4_carlosgranda_catalinaibanez/
 
 ## Herramientas de IA utilizadas
 - Claude Opus 5.5 (Anthropic): guía paso a paso para la Pregunta 1 (diferencias divididas y Newton) y la Pregunta 2 (Vandermonde, Lagrange y peak) y organización del repositorio con ramas.
-- Gemini Hydrogen 4 (Google): apoyo paso a paso para organizar el repositorio, escribir el código y explicar los métodos
+- Gemini Hydrogen 4 (Google): plantilla del `.gitignore`, funciones de lectura y guardado de CSV en la Pregunta 3, explicación del Teorema Fundamental del Cálculo en la P5.3, scripts de los gráficos de P3, P4 y P5 en `results/` y verificación de los resultados de P3, P4 y P5 con NumPy.
 
 El detalle de cada prompt está en [informe.md](informe.md).
 
