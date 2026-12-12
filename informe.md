@@ -78,7 +78,20 @@ $$E(48) \approx f[x_0,\dots,x_5](48-39)(48-42)(48-45)(48-51)(48-54) = 0.000171 \
 
 
 ### 1.4 Error real y análisis
-_(pendiente)_
+Valor real recuperado: $P(48) = 82.4$ mm.
+
+| | Valor |
+| --- | --- |
+| Error real (real − estimado) | $82.4 - 82.91 = -0.5100$ mm |
+| Error absoluto | $\lvert -0.5100 \rvert = 0.5100$ mm |
+| Error relativo | $\frac{0.5100}{82.4} = 0.0062$ (0.62 %) |
+| Error estimado (P1.3) | $+0.5000$ mm |
+
+**Magnitud:** casi igual (0.50 vs 0.51 mm). La fórmula del error acertó el tamaño, y un 0.62 % es un error chico.
+
+**Signo:** opuesto. La estimación decía que el real estaba por encima, pero está por debajo: el polinomio **sobreestimó** la lluvia.
+
+**¿Qué hipótesis no se cumple?** La fórmula del error supone que P(t) es suave, con 5 derivadas continuas, y que la derivada quinta se porta parecido en todo el intervalo. La lluvia no es así: cae a ratos (chubascos, pausas, cambios bruscos de intensidad), entonces el nodo t = 57 no representa lo que pasó cerca de t = 48. Además, los datos vienen de un modelo (ERA5) y están redondeados a 0.1 mm.
 
 ---
 
