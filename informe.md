@@ -158,7 +158,23 @@ $$t^* = 2.4419 \text{ días} \qquad P_3(t^*) = \mathbf{5764.2986 \text{ m}^3/\te
 
 
 ### 2.4 Peak con el polinomio de grado 2 y comparación
-_(pendiente)_
+Con $\{1, 2, 3\}$ planteamos $P_2(t) = c_2 t^2 + c_1 t + c_0$. Restando ecuaciones seguidas:
+
+$$2c_2 = (5210.95 - 5481.77) - (5481.77 - 3442.50) \;\Rightarrow\; c_2 = -1155.0450$$
+$$c_1 = (5481.77 - 3442.50) - 3c_2 = 5504.4050 \qquad c_0 = 3442.50 - c_2 - c_1 = -906.8600$$
+
+$$P_2'(t) = -2310.0900\,t + 5504.4050 = 0 \;\Rightarrow\; t^* = 2.3828 \text{ días} \qquad P_2(t^*) = \mathbf{5650.9958 \text{ m}^3/\text{s}}$$
+
+Fecha y hora: **24 de junio a las 09:11 GMT** (cerca de las 05:11 en Chile).
+
+| | Grado 3 ($\{0,1,2,3\}$) | Grado 2 ($\{1,2,3\}$) |
+| --- | --- | --- |
+| $t^*$ [días] | 2.4419 | 2.3828 |
+| Fecha y hora (GMT) | 24 jun, 10:36 | 24 jun, 09:11 |
+| Caudal máximo [m³/s] | 5764.2986 | 5650.9958 |
+| ¿Interpolación o extrapolación? | Interpolación ($2.44 \in [0,3]$) | Interpolación ($2.38 \in [1,3]$) |
+
+Los dos coinciden en que el peak fue la mañana del 24 de junio. Se diferencian en ~1.4 h y ~113 m³/s (un 2 %). El de grado 3 incluye el 22 de junio, cuando el río venía subiendo muy rápido, y eso empuja el peak un poco más tarde y más alto. Igual hay que considerar que la tabla tiene **promedios diarios**, así que el peak instantáneo real podría ser mayor que ambos.
 
 ---
 
