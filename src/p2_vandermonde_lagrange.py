@@ -3,6 +3,7 @@
 # ¿Cuándo y cuánto fue el peak de la crecida?
 
 import csv
+import numpy as np
 
 # primero leemos los datos del csv
 tiempo_en_dias = []
@@ -219,3 +220,13 @@ diferencia_en_caudal = caudal_maximo - caudal_maximo_grado_2
 print("Comparación grado 3 vs grado 2:")
 print(f"  Diferencia de tiempo: {diferencia_en_horas:.4f} horas")
 print(f"  Diferencia de caudal: {diferencia_en_caudal:.4f} m³/s")
+
+# agregamos una verificación con numpy
+solucion_numpy = np.linalg.solve(np.array(matriz_A), np.array(vector_B))
+
+nombres_coeficientes = ["a3", "a2", "a1", "a0"]
+
+print("Verificación con NumPy (np.linalg.solve):")
+for i in range(len(solucion)):
+    diferencia = abs(solucion[i] - solucion_numpy[i])
+    print(f"  {nombres_coeficientes[i]}: nuestro = {solucion[i]:.4f} | numpy = {solucion_numpy[i]:.4f} | diferencia = {diferencia:.2e}")
