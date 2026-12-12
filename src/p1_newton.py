@@ -124,3 +124,31 @@ print(f"  término b2: {termino_b2:.4f}")
 print(f"  término b3: {termino_b3:.4f}")
 print(f"  término b4: {termino_b4:.4f}")
 print(f"  P(48) ≈ {P48_regresiva:.4f} mm")
+
+# newton progresiva
+# coeficientes
+numerito_b0_progresiva = nodos_P[0]
+numerito_b1_progresiva = orden_1[0]
+numerito_b2_progresiva = orden_2[0]
+numerito_b3_progresiva = orden_3[0]
+numerito_b4_progresiva = orden_4[0]
+
+# Ahora los paréntesis parten desde x0 hacia adelante
+termino_b0_progresiva = numerito_b0_progresiva
+termino_b1_progresiva = numerito_b1_progresiva * (t_buscada - nodos_t[0])
+termino_b2_progresiva = numerito_b2_progresiva * (t_buscada - nodos_t[0]) * (t_buscada - nodos_t[1])
+termino_b3_progresiva = numerito_b3_progresiva * (t_buscada - nodos_t[0]) * (t_buscada - nodos_t[1]) * (t_buscada - nodos_t[2])
+termino_b4_progresiva = numerito_b4_progresiva * (t_buscada - nodos_t[0]) * (t_buscada - nodos_t[1]) * (t_buscada - nodos_t[2]) * (t_buscada - nodos_t[3])
+
+P48_progresiva = termino_b0_progresiva + termino_b1_progresiva + termino_b2_progresiva + termino_b3_progresiva + termino_b4_progresiva
+
+print("P1.2 - Newton progresiva en t = 48:")
+print(f"  término b0: {termino_b0_progresiva:.4f}")
+print(f"  término b1: {termino_b1_progresiva:.4f}")
+print(f"  término b2: {termino_b2_progresiva:.4f}")
+print(f"  término b3: {termino_b3_progresiva:.4f}")
+print(f"  término b4: {termino_b4_progresiva:.4f}")
+print(f"  P(48) ≈ {P48_progresiva:.4f} mm")
+
+diferencia_entre_formulas = abs(P48_regresiva - P48_progresiva)
+print(f"Diferencia entre regresiva y progresiva: {diferencia_entre_formulas:.10f} mm")
