@@ -52,51 +52,103 @@ _(pendiente)_
 ## Pregunta 3 — Tasas de variación (Diferenciación numérica)
 
 ### 3.1 Tabla de P′(t) con h = 3 h
-_(pendiente)_
+Usando la formula centrada interior = $f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}$
+| t[h] | 6 | 18 | 30 | 54 | 78 |
+| --- | --- | --- | --- | --- | --- |
+|  P'(t) [mm/h]  | 3.7000 | 2.7167 | 2.4833 | 1.9333 | 4.5000 |
 
+El momento en que la lluvia fue mas intensa fue en la hora 78, es decir, t = 78 h, con 4.5000$\frac{mm}{h}$.
 ### 3.2 P′(78) con h = 1 h
-_(pendiente)_
+Usando la misma formula anterior pero con h = 1, nos entrega que P'(78) = $\frac{148.7 - 141.5}{2(1)}$ = 3.6000$\frac{mm}{h}$, lo cual podemos comparar con h = 3, el cual es de 4.5000$\frac{mm}{h}$.
+
+Con esto sabido podemos decir que representa de mejor manera el paso de 1 h, esto debido a varios aspectos, primero, pensando en que, en la formula centrada interior el error de truncamiento es $O(h^2)$ lo que significa que teniendo 3 h tendria un error teorico de 9, a lo cual pasamos de eso a un error teorico de 1 gracias al paso de 1 h, tambien porque estamos hablando de un intervalo que va de 3 en 3 horas, lo que hace que varie el promedio de ese tramo porque se infla el resultado entre tramos, en cambio con 1 hora ocurre alrededor del tiempo, lo que nos da algo mas conciso.
+
 
 ### 3.3 Mayor intensidad en m³/h sobre Talca
-_(pendiente)_
+Para hacer la conversion tenemos que la comuna de Talca mide alrededor
+232 $km^2$, a su vez para poder convertir a $\frac{m^3}{h}$ podemos usar 0.001 para pasar de mm a m y asi realizar la siguiente multiplicacion: $$4.500\frac{mm}{h} \cdot 0.001 \cdot 232 \cdot 10^6 m^2 = 1044000.0000 \frac{m^3}{h}$$
 
 ### 3.4 Tabla de Q′(t) del río Maule
-_(pendiente)_
+| t[días] | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Q'(t)[($m^3$/s)/día] | 2204.3900 | 884.2250 | -975.4700 | -1398.2450 | -775.1500 | -377.9350 | -261.3600 |
+
+El dia que mas rapido subio fue el dia t = 1, que subio 2204.3900 ($m^3$/s)/dia, mientras que el dia que mas rapido bajo fue en t = 4 con -1398.2450 (m^3/s)/dia.
+Los dias donde Q' cambio de signo se encuentran entre El dia 2 y 3.
+Para relacionar esto con el peak de la pregunta 2 _(pendiente)_
 
 ---
 
-## Pregunta 4 — Volumen evacuado por el Maule (Newton-Cotes por tramos)
-
+## Pregunta 4 — Volumen evacuado por el Maule (Newton-Cotes por tramos) _No se uso IA en este apartado_
+El volumen de agua que paso por el rio desde el 22 de junio hasta el 4 de julio es la integral del caudal en esos 12 dias (13 nodos, 0 - 12)
+V = $\int Q(t) dt$ con h = 1 dia = 86400 s
 ### 4.1 Trapecio
-_(pendiente)_
+Usando la Regla del trapecio tenemos la siguiente formula, $\frac{h}{2} \cdot [f(x_0) + f(x_1)]$.
+Con h = 86400 s, haremos un paso de ejemplo:
+$$\frac{86400}{2} \cdot [1072.99 + 3442.50] = 195,069,168m^3$$
 
+Entonces sumaremos este resultado con el siguiente y asi tomando para la Regla del Trapecio 12 tramos, luego tendremos que el resultado final fue de 2652.2549 $Mm^3$.
 ### 4.2 Simpson 1/3
-_(pendiente)_
+Usando la Regla de Simpson $\frac{1}{3}$ tenemos la siguiente formula, $\frac{h}{3} \cdot [f(x_0) + 4\cdot f(x_1) + f(x_2)]$.
+Con h = 86400 s, haremos un paso de ejemplo:
+$$\frac{86400}{3} \cdot [1072.99 + 4\cdot 3442.50 + 5481.77] = 585,353,088 m^3$$
 
+Luego seguiremos sumandole el siguiente al resultado actual y asi usando 6 bloques de 2 tramos hasta que quedamos con el siguiente resultado el cual fue de 2666.1292 $Mm^3$.
 ### 4.3 Simpson 3/8
-_(pendiente)_
-
+Usando la Regla de Simpson $\frac{3}{8}$ tenemos la siguiente formula, $\frac{3h}{8} \cdot [f(x_0) + 3\cdot f(x_1) + 3\cdot f(x_2) + f(x_3)]$.
+Con h = 86400 s, haremos un paso de ejemplo:
+$$\frac{3 \cdot 86400}{8} \cdot [1072.99 + 3\cdot 3442.50 + 3\cdot 5481.77 + 5210.95] = 1,071,038,700m^3$$
+Seguiremos como en los metodos anteriores sumando cada resultado al anterior, en este caso usaremos 4 bloques de 3 tramos a lo que al final el resultado fue de 2666.2148 $Mm^3$.
 ### 4.4 Newton-Cotes n = 4
-_(pendiente)_
+Usando la Regla de Newton-Cotes con n = 4 tenemos la siguiente formula, $\frac{2h}{45} \cdot [7\cdot f(x_0) + 32\cdot f(x_1) + 12\cdot f(x_2) + 32\cdot f(x_3) + 7\cdot f(x_4)]$.
+Con h = 86400 s, haremos un paso de ejemplo:
+$$\frac{2 \cdot 86400}{45} \cdot [7\cdot 1072.99 + 32\cdot 3442.50 + 12\cdot 5481.77 + 32\cdot 5210.95 + 7\cdot 3530.83] = 1,439,686,579 m^3$$
+Con esto entonces iremos realizando la suma de cada resultado teniendo de esta manera 3 bloques de 4 tramos, a lo que el resultado final fue de 2659.9633 $Mm^3$.
 
 ### 4.5 Exceso comparado con Colbún
-_(pendiente)_
+Para responder esta pregunta tenemos los siguientes datos, volumen caudal del rio sin temporal = 268.15 $m^3$/s, t = 12 dias, dia = 86400 s, capacidad de embalse colbun = 1544 $Mm^3$, con estos datos realizaremos los siguientes calculos, el volumen base = $\frac{268.15 \cdot (12 \cdot 86400)} {10^6}$, luego el exceso que es la resta del volumen con (simpson $\frac{1}{3}$ - volumen base).
+Por ultimo para hacer la comparacion dividiremos $\frac{exceso}{capacidad \space colbun} \cdot 100$, todo esto nos deja los siguientes resultados:
+| Métrica | Valor |
+|---|---|
+|Volumen base (sin temporal)| 278.0179 $Mm^3$ |
+|Exceso (Simpson 1/3)| 2388.1113 $Mm^3$ |
+|Porcentaje de Colbún| 154.6704 % |
+
+Con esto podemos ver entonces como el exceso de con Colbun es de mas de 1.5 veces la capacidad total de Colbún
 
 ---
 
 ## Pregunta 5 — Volúmenes llovidos sobre Talca y análisis crítico
-
 ### 5.1 Volumen total y piscinas olímpicas
-_(pendiente)_
+Como hemos sabido anteriormente en la Pregunta 3 usaremos la superficie de Talca con 232 $Km^2$ a su vez usaremos P(96) el cual la podemos plasmar en una multiplicacion de la siguiente manera:
+$$155.8000 \cdot 0.001 \cdot 232 \cdot 10^6$$
+Este nos entrega que el volumen total en $m^3$ es de 36145600.0000 $m^3$, si quisieramos compararlo con piscinas olimpicas esto nos daria un total de 14458.2400 piscinas (con piscinas olimpicas de 2500 $m^3$).
+
 
 ### 5.2 Lluvia del 23 y 24 de junio
-_(pendiente)_
+Ya habiendo estimado anteriormente P(48) en la pregunta 1, ahora lo usaremos junto a un valor real que se nos es entregado (P(48) = 82.4 mm) para asi obtener un valor con respecto a la lluvia de los dias 23 de junio y 24 de junio, para ello con P(48) estimado lo que hacemos es que para calcular la cantidad de lluvia en los dias 23 y 24 respectivamente hacemos una diferencia desde las 00:00 de cada dia es decir, 00:00 del 23 a 00:00 del 24 eso nos da la lluvia estimada del dia 23, luego desde las 00:00 del 24 a las 00:00 del 25 nos entrega la lluvia estimada del 24, haremos esto con el estimado y con el real, y luego restamos la cantidad del dia real con el estimado tal que queda de la siguiente manera:
+- P(24) = 54.6000 mm y P(72) = 114.8000 mm
+- Con P(48) estimado (82.9100 mm):
+    - 23 de junio: 82.9100 mm - 54.6000 mm = 28.3100 mm
+    - 24 de junio: 114.8000 mm - 82.9100 mm = 31.8900 mm
+- Con P(48) real (82.4000 mm):
+    - 23 de junio: 82.4000 mm - 54.6000 mm = 27.8000 mm
+    - 24 de junio: 114.8000 mm - 82.4000 mm = 32.4000 mm
+- Cambio (real - estimado):
+    - 23 de junio: 27.8000 mm - 28.3100 mm = -0.5100 mm
+    - 24 de junio: 32.4000 mm - 31.8900 mm = 0.5100 mm
+
+Como podemos ver esto nos deja con una diferencia de signos con respecto al dia principalmente, mientras que el 23 de junio la diferencia es que habria caido -0.5100 mm de agua mientras que en el dia 24 de junio hubiera caido +0.5100 mm en ese dia.
 
 ### 5.3 Relación con el Teorema Fundamental del Cálculo
-_(pendiente)_
+Pensando en la siguiente Formula tenemos que:
+  $$\int_0^{96} i(t)\,dt = \int_0^{96} P'(t)\,dt = P(96) - P(0)$$
+
+
+  Como la intensidad de lluvia es la derivada de la lluvia acumulada ($i(t) = P'(t)$), el Teorema Fundamental del Cálculo garantiza que integrar la tasa $i(t)$ entre $0$ y $96\text{ h}$ devuelve la variación neta acumulada $P(96) - P(0)$. Esto une ambas preguntas como operaciones inversas: en la **Pregunta 3** se derivó numéricamente la lluvia acumulada $P(t)$ para obtener su tasa instantánea $i(t)$, mientras que en la **Pregunta 4** se integró numéricamente una tasa de flujo $Q(t)$ para recuperar el volumen total acumulado.
 
 ### 5.4 ¿Qué volumen es más confiable?
-_(pendiente)_
+Considero que son mas confiables los volumenes entregados por los metodos de Simpson esto ya que ambos se parecen mas que lo que entregan el Trapecio o Boole pensando en que aunque El Trapecio tenga menor orden teorico ($O(h^2)$) subestima el area por debajo, mientras que Boole ($O(h^6)$) necesita de una curva muy suave para que sea precisa, y como la Tabla 2 entrega promedios diarios, Simpson $O(h^4)$ equilibra de mejor manera la precision numerica con los datos que tiene.
 
 ---
 
@@ -117,8 +169,14 @@ _(pendiente)_
 |---|---|---|---|---|---|
 | 1 | Estructura | Claude Opus 5.5 | "Estructura de carpetas parecida a nuestro trabajo anterior" | Estructura de carpetas, CSV de datos y comandos de git | Comparé los CSV con las Tablas 1 y 2 del enunciado |
 | 2 | Estructura | Claude Opus 5.5 | "Formato inspirado en nuestro trabajo anterior en el que tuvimos un 7" | Formato del README e informe basado en el parcial anterior | Revisé que se cumplieran los 5 elementos del README y el orden del informe que pide el enunciado |
+| 3 | Estructura | Gemini Hydrogen 4 | crea una plantilla de .gitignore de python, mantenlo sencillo. | El fragmento de codigo proporcionado | Al subir los codigos al github no se subio ninguno de los archivos marcados |
+| 4 | P3 | Gemini Hydrogen 4 | Escribe una función en Python puro usando csv.DictReader llamada cargar_lluvia(ruta_csv) que lea un CSV con columnas t_h y P_mm, convierta t_h a entero y P_mm a flotante ignorando filas donde P_mm esté vacío, y retorne un diccionario {t_h: P_mm}. | La funcion entregada | Verifique que los datos fuesen los mismos que los que existian dentro del documento csv.|
+| 5 | P3 | Gemini Hydrogen 4 | Escribe una función en Python puro usando csv.DictReader llamada cargar_caudal(ruta_csv) que lea un CSV con columnas t_dias y Q_m3s, convierta t_dias a entero y Q_m3s a flotante, y retorne un diccionario {t_dias: Q_m3s}. | La funcion entregada | Verifique que los datos fuesen los mismos que los que existian dentro del documento csv.|
+| 6 | P5.3 | Gemini Hydrogen 4 | Explica por qué $P(96) - P(0)$ corresponde a la integral definida de la intensidad de lluvia $i(t)$ entre $0$ y $96$ horas usando el Teorema Fundamental del Cálculo, y relaciona este resultado con la derivación numérica de la lluvia acumulada (Pregunta 3) y la integración numérica del caudal para obtener volumen acumulado (Pregunta 4). | La respuesta entregada | Para verificar esto me fui al libro Cálculo de una variable Trascendentes Tempranas Séptima Edicion James Stewart, en donde en la pagina 393 en el apartado de "La derivacion y la integracion como procesos inversos" Hablan del mismo tema, siendo que si se deriva P'(t) y luego se integra i(t) entonces la respuesta seria la diferencia de los limites pero en P'(t), luego revisando los calculos tiene sentido que uno sea integracion y la otra derivacion.|
+
 
 ## Fuentes
 - Enunciado del Laboratorio 4 «Sistema frontal de junio 2023 en el Maule», Computación Numérica (INF-321), UCM, diciembre de 2026.
 - Material de clases: Interpolación polinomial (Lagrange, Newton y Hermite).
 - Datos: ERA5 y GloFAS vía Open-Meteo; superficie de Talca (BCN); capacidad de Colbún (DGA).
+- Fuentes Bibliograficas: Stewart, J. (2011). Single variable calculus: Early Transcendentals. Cengage Learning.
