@@ -152,3 +152,30 @@ print(f"  P(48) ≈ {P48_progresiva:.4f} mm")
 
 diferencia_entre_formulas = abs(P48_regresiva - P48_progresiva)
 print(f"Diferencia entre regresiva y progresiva: {diferencia_entre_formulas:.10f} mm")
+
+
+# 9. P1.3: agregamos el nodo t = 57 para estimar el error
+t_nuevo = 57
+
+# Buscamos P(57) en los datos del CSV
+for i in range(len(tiempos_horas)):
+    if tiempos_horas[i] == t_nuevo:
+        P_nuevo = lluvia_acumulada_mm[i]
+
+# Solo calculamos como tal la diagonal nueva
+nueva_orden_1 = (P_nuevo - nodos_P[4]) / (t_nuevo - nodos_t[4])
+nueva_orden_2 = (nueva_orden_1 - orden_1[3]) / (t_nuevo - nodos_t[3])
+nueva_orden_3 = (nueva_orden_2 - orden_2[2]) / (t_nuevo - nodos_t[2])
+nueva_orden_4 = (nueva_orden_3 - orden_3[1]) / (t_nuevo - nodos_t[1])
+numerito_b5 = (nueva_orden_4 - orden_4[0]) / (t_nuevo - nodos_t[0])
+
+error_estimado = numerito_b5 * (t_buscada - nodos_t[0]) * (t_buscada - nodos_t[1]) * (t_buscada - nodos_t[2]) * (t_buscada - nodos_t[3]) * (t_buscada - nodos_t[4])
+
+print("P1.3 - Agregando el nodo t = 57:")
+print(f"  P(57) = {P_nuevo:.4f} mm")
+print(f"  nueva orden 1: {nueva_orden_1:.4f}")
+print(f"  nueva orden 2: {nueva_orden_2:.4f}")
+print(f"  nueva orden 3: {nueva_orden_3:.4f}")
+print(f"  nueva orden 4: {nueva_orden_4:.4f}")
+print(f"  numerito b5 (orden 5): {numerito_b5:.6f}")
+print(f"  Error estimado en P(48): {error_estimado:.4f} mm")
